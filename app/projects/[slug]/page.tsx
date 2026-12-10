@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { productScreens } from "@/lib/corporate";
 import { projects, getProject, contactUrl } from "@/lib/projects";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -112,20 +113,31 @@ export default async function ProjectPage({ params }: Props) {
                 <ArrowUpRight size={19} />
               </a>
             </div>
-            <div
-              className="detail-brand"
-              style={{ "--project-color": p.color } as CSSProperties}
-            >
+            {productScreens[p.slug] ? (
               <Image
-                src={p.logo}
-                alt={`${p.name} logo`}
-                width={128}
-                height={128}
-                unoptimized
+                className="detail-screen"
+                src={`/showcase/${productScreens[p.slug]}.webp`}
+                width={1280}
+                height={830}
+                sizes="(max-width: 850px) 90vw, 45vw"
+                alt={`${p.name} product website`}
               />
-              <strong>{p.name}</strong>
-              <span>DESIGNED & BUILT BY NILE AI SOLUTIONS</span>
-            </div>
+            ) : (
+              <div
+                className="detail-brand"
+                style={{ "--project-color": p.color } as CSSProperties}
+              >
+                <Image
+                  src={p.logo}
+                  alt={`${p.name} logo`}
+                  width={128}
+                  height={128}
+                  unoptimized
+                />
+                <strong>{p.name}</strong>
+                <span>DESIGNED & BUILT BY NILE AI SOLUTIONS</span>
+              </div>
+            )}
           </div>
         </section>
         <section className="detail-body container">

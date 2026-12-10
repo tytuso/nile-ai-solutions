@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="NileFlow flow icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#061827"/>
+      <stop offset="0.6" stop-color="#0a3548"/>
+      <stop offset="1" stop-color="#0c5562"/>
+    </linearGradient>
+    <linearGradient id="river" x1="15" y1="25" x2="86" y2="73" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9bfbd7"/>
+      <stop offset="0.52" stop-color="#46e5cf"/>
+      <stop offset="1" stop-color="#1bbde8"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="23" y1="60" x2="74" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#64e8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="24" fill="url(#bg)"/>
+  <path d="M16 73C36 88 72 82 91 56" fill="none" stroke="#24dec7" stroke-width="0.8" opacity="0.16"/>
+  <g>
+    <path d="M22 40 C37 27 47 51 65 39 C70 36 73 33 77 29" fill="none" stroke="url(#river)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24 66 C40 52 51 74 68 61 C72 58 74 56 77 53" fill="none" stroke="url(#wave)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="77" cy="19" r="4.5" fill="#a6ffe3"/>
+  </g>
+</svg>

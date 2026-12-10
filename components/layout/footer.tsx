@@ -16,7 +16,9 @@ const footerNavigation = [
     href: "/ai-automation-uganda",
   },
   { name: "Services", href: "/services" },
-  { name: "Projects", href: "/projects" },
+  { name: "Products", href: "/#products" },
+  { name: "Portfolio", href: "/projects" },
+  { name: "Academy", href: "/#academy" },
   { name: "About", href: "/#about" },
   { name: "Contact", href: "/#contact" },
 ];

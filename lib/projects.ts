@@ -14,6 +14,19 @@ export type Project = {
 // Include released products only. URLs and brand assets verified 11 October 2026.
 export const projects: Project[] = [
   {
+    slug: "nileflow",
+    name: "NileFlow",
+    category: "Customer service",
+    title: "A website assistant for customer enquiries.",
+    description: "Answer questions using your business information, capture leads and hand conversations to your team.",
+    url: "https://nileflow.nileai.solutions/",
+    logo: "/projects/nileflow.svg",
+    color: "#70d9d1",
+    audience: "Organisations that answer customer questions online",
+    story: "NileFlow brings a website assistant and an inbox together. Visitors can ask questions using the information your team supplies, and staff can follow up when a conversation needs personal attention.",
+    features: ["Website assistant", "Business knowledge sources", "Lead capture", "Human handover"],
+  },
+  {
     slug: "gulako",
     name: "Gulako",
     category: "Commerce PWA",

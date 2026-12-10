@@ -10,6 +10,7 @@ import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import { site } from "@/lib/site";
 
 import "./globals.css";
+import "./corporate.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
