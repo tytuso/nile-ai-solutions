@@ -74,16 +74,16 @@ export default function Home() {
       <WebsiteSchema />
       <main id="main-content" className="corp-home">
         <section id="home" className="corp-wrap corp-hero">
-          <div>
+          <div className="hero-lead">
             <p className="kicker">
-              <i /> AI & software development · Uganda
+              <i /> AI & software development in Uganda
             </p>
             <h1>
-              Building a <em>smarter</em> digital future.
+              Building a smarter <span>digital future.</span>
             </h1>
             <p className="hero-intro">
-              We build websites, business software and AI assistants that help
-              organisations reach customers and simplify everyday work.
+              Websites, business software and AI assistants that bring services
+              closer to your customers and simplify work for your team.
             </p>
             <div className="corp-actions">
               <Link href="#quotation" className="corp-button primary">
@@ -92,30 +92,57 @@ export default function Home() {
               <a href={consultationUrl} className="corp-button outline">
                 Book a consultation <ArrowRight size={16} />
               </a>
+              <a href={whatsapp} className="whatsapp-link">
+                <MessageCircle size={17} /> WhatsApp
+              </a>
             </div>
-            <a href={whatsapp} className="whatsapp-link">
-              <MessageCircle size={16} /> Enquire on WhatsApp
-            </a>
           </div>
-          <a href="#ministry" className="hero-feature">
-            <Image
-              src="/showcase/ministry-workshop.webp"
-              alt="District leaders at a Ministry of Local Government workshop in Gulu"
-              fill
-              sizes="(max-width: 850px) 100vw, 50vw"
-              priority
-            />
-            <div className="feature-caption">
-              <div>
-                <span>Featured client project</span>
-                <strong>Ministry of Local Government</strong>
-                <small>Website modernization & AI integration</small>
-              </div>
-              <span className="arrow-disc">
-                <ArrowUpRight />
-              </span>
+          <div className="hero-work">
+            <div className="hero-work-heading">
+              <h2>Selected work</h2>
+              <Link className="inline-action" href="/projects">
+                View portfolio <ArrowUpRight size={16} />
+              </Link>
             </div>
-          </a>
+            <div className="hero-work-grid">
+              <a className="work-feature" href="#ministry">
+                <div className="work-feature-label">
+                  <div>
+                    <span>Client project</span>
+                    <strong>Ministry of Local Government</strong>
+                  </div>
+                  <ArrowUpRight size={21} />
+                </div>
+                <div className="work-feature-image">
+                  <Image
+                    src="/showcase/explorer.webp"
+                    alt="The Ministry’s local government office finder on the District Explorer page"
+                    width={1280}
+                    height={830}
+                    sizes="(max-width: 680px) 90vw, 55vw"
+                  />
+                </div>
+              </a>
+              <Link className="work-feature" href="/projects/nilestock">
+                <div className="work-feature-label">
+                  <div>
+                    <span>Retail software</span>
+                    <strong>NileStock</strong>
+                  </div>
+                  <ArrowUpRight size={21} />
+                </div>
+                <div className="work-feature-image">
+                  <Image
+                    src="/showcase/workspace.webp"
+                    alt="NileStock’s demonstration dashboard with sales and inventory navigation"
+                    width={1280}
+                    height={830}
+                    sizes="(max-width: 680px) 90vw, 35vw"
+                  />
+                </div>
+              </Link>
+            </div>
+          </div>
         </section>
         <div className="product-ribbon">
           <div className="corp-wrap">
@@ -139,32 +166,32 @@ export default function Home() {
             )}
           </div>
         </div>
-        <section id="services" className="corp-wrap corp-section">
-          <div className="corp-heading">
-            <div>
-              <p className="kicker">
-                <i /> Services
-              </p>
-              <h2>What we can build for you.</h2>
-            </div>
+        <section id="services" className="corp-wrap corp-section service-index">
+          <div className="service-index-heading">
+            <p className="kicker">
+              <i /> Services
+            </p>
+            <h2>What we can build for you.</h2>
             <Link className="inline-action" href="/services">
               All services <ArrowRight size={16} />
             </Link>
           </div>
-          <div className="offer-grid">
+          <div className="offer-list">
             {offers.map(({ title, text, price, path, icon: Icon }) => (
               <Link
                 href={`/services/${path}`}
-                className="offer-card"
+                className="offer-row"
                 key={title}
               >
-                <div className="offer-icon">
-                  <Icon size={24} />
-                  <ArrowUpRight size={16} />
+                <span className="offer-icon">
+                  <Icon size={21} aria-hidden />
+                </span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <strong>{price}</strong>
                 </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <strong>{price}</strong>
+                <ArrowUpRight className="offer-arrow" size={17} aria-hidden />
               </Link>
             ))}
           </div>
@@ -189,19 +216,16 @@ export default function Home() {
               </a>
             </div>
             <figure className="screen-frame">
-              <div className="screen-bar">
-                <i />
-                <i />
-                <i />
-                <span>molg.go.ug/explorer</span>
-              </div>
               <Image
-                src="/showcase/explorer.webp"
-                alt="District Explorer on the Ministry of Local Government website"
-                width={1280}
-                height={830}
+                src="/showcase/ministry-workshop.webp"
+                alt="District leaders at a Ministry of Local Government workshop in Gulu"
+                width={1359}
+                height={906}
                 sizes="(max-width: 850px) 92vw, 48vw"
               />
+              <figcaption>
+                Ministry workshop for district leaders in Gulu
+              </figcaption>
             </figure>
           </div>
         </section>
