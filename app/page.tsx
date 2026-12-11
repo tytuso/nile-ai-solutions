@@ -20,8 +20,7 @@ import {
   site,
   academyUrl,
   businessEmail,
-  consultationUrl
-  
+  consultationUrl,
   whatsappNumber,
 } from "@/lib/site";
 
