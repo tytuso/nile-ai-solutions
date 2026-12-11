@@ -73,49 +73,55 @@ export default function Home() {
       <Header />
       <WebsiteSchema />
       <main id="main-content" className="corp-home">
-        <section id="home" className="corp-wrap corp-hero">
-          <div>
-            <p className="kicker">
-              <i /> AI & software development · Uganda
-            </p>
-            <h1>
-              Building a <em>smarter</em> digital future.
-            </h1>
-            <p className="hero-intro">
-              We build websites, business software and AI assistants that help
-              organisations reach customers and simplify everyday work.
-            </p>
-            <div className="corp-actions">
-              <Link href="#quotation" className="corp-button primary">
-                Request a quotation <ArrowUpRight size={17} />
-              </Link>
-              <a href={consultationUrl} className="corp-button outline">
-                Book a consultation <ArrowRight size={16} />
+        <section id="home" className="nile-intro">
+          <div className="corp-wrap nile-intro-inner">
+            <div className="nile-intro-copy">
+              <p className="nile-pill"><span /> AI, software & digital transformation · Uganda</p>
+              <h1>Building a smarter<br className="nile-desktop-break" /> <em>digital future.</em></h1>
+              <p className="nile-lead">
+                From your first website to intelligent business systems, we build
+                technology that helps people and organisations do more.
+              </p>
+              <div className="corp-actions">
+                <Link href="#quotation" className="corp-button primary">
+                  Request a quotation <ArrowUpRight size={18} />
+                </Link>
+                <a href={consultationUrl} className="corp-button outline">
+                  Book a free consultation <ArrowRight size={17} />
+                </a>
+              </div>
+              <a href={whatsapp} className="whatsapp-link">
+                <MessageCircle size={17} /> Talk to us on WhatsApp
               </a>
             </div>
-            <a href={whatsapp} className="whatsapp-link">
-              <MessageCircle size={16} /> Enquire on WhatsApp
-            </a>
-          </div>
-          <a href="#ministry" className="hero-feature">
-            <Image
-              src="/showcase/ministry-workshop.webp"
-              alt="District leaders at a Ministry of Local Government workshop in Gulu"
-              fill
-              sizes="(max-width: 850px) 100vw, 50vw"
-              priority
-            />
-            <div className="feature-caption">
-              <div>
-                <span>Featured client project</span>
-                <strong>Ministry of Local Government</strong>
-                <small>Website modernization & AI integration</small>
-              </div>
-              <span className="arrow-disc">
-                <ArrowUpRight />
-              </span>
+            <div className="nile-showcase-label">
+              <span><i /> TECHNOLOGY IN ACTION</span>
+              <span>Designed and built by Nile AI Solutions</span>
             </div>
-          </a>
+            <div className="nile-showcase">
+              <a className="nile-feature nile-feature-main" href="#ministry">
+                <div className="nile-feature-label"><span>01 / PUBLIC SECTOR</span><ArrowUpRight size={20} /></div>
+                <div className="nile-feature-text">
+                  <h2>Digital government.<br />Real public impact.</h2>
+                  <p>Ministry of Local Government · Website modernization & AI integration</p>
+                </div>
+                <div className="nile-window">
+                  <div className="nile-window-bar"><i /><i /><i /><span>molg.go.ug · District Explorer</span></div>
+                  <Image src="/showcase/explorer.webp" alt="Actual Ministry of Local Government District Explorer interface" width={1280} height={830} sizes="(max-width: 800px) 90vw, 58vw" priority />
+                </div>
+              </a>
+              <Link className="nile-feature nile-feature-stock" href="/projects/nilestock">
+                <div className="nile-feature-label"><span>02 / BUSINESS SOFTWARE</span><ArrowUpRight size={18} /></div>
+                <div className="nile-feature-text"><h2>NileStock</h2><p>Manage inventory, sales and profits.</p></div>
+                <div className="nile-mini-window"><Image src="/showcase/nilestock.webp" alt="NileStock product interface" width={1280} height={830} sizes="(max-width: 800px) 90vw, 32vw" /></div>
+              </Link>
+              <Link className="nile-feature nile-feature-gulako" href="/projects/gulako">
+                <div className="nile-feature-label"><span>03 / DIGITAL COMMERCE</span><ArrowUpRight size={18} /></div>
+                <div className="nile-feature-text"><h2>Gulako</h2><p>Give your business an online shop.</p></div>
+                <div className="nile-mini-window"><Image src="/showcase/gulako.webp" alt="Gulako online shop interface" width={1280} height={830} sizes="(max-width: 800px) 90vw, 32vw" /></div>
+              </Link>
+            </div>
+          </div>
         </section>
         <div className="product-ribbon">
           <div className="corp-wrap">
@@ -335,7 +341,7 @@ export default function Home() {
               <p className="kicker">
                 <i /> About us
               </p>
-              <h2>A technology studio based in Uganda.</h2>
+              <h2>Artificial intelligence. Human purpose.</h2>
               <p>
                 Nile AI Solutions designs and develops software for African
                 businesses and public institutions. Our experience building and
