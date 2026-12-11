@@ -14,13 +14,14 @@ import { Footer } from "@/components/layout/footer";
 import { WebsiteSchema } from "@/components/seo/website-schema";
 import { EnquiryForm } from "@/components/home/enquiry-form";
 import { projects } from "@/lib/projects";
-import { offers } from "@/lib/corporate";
+import { offers, productScreens } from "@/lib/corporate";
+import { articles } from "@/lib/insights";
 import {
   site,
   academyUrl,
   businessEmail,
-  consultationUrl,
-  ministryUrl,
+  consultationUrl
+  
   whatsappNumber,
 } from "@/lib/site";
 
@@ -64,7 +65,7 @@ const faqs = [
   ],
 ];
 
-const featured = ["nilestock", "gulako", "applypilot"];
+const featured = ["nilestock", "gulako", "applypilot", "nileflow", "zabuni-ai"];
 const whatsapp = `https://wa.me/${whatsappNumber}`;
 
 export default function Home() {
@@ -99,17 +100,11 @@ export default function Home() {
               <span>Designed and built by Nile AI Solutions</span>
             </div>
             <div className="nile-showcase">
-              <a className="nile-feature nile-feature-main" href="#ministry">
-                <div className="nile-feature-label"><span>01 / PUBLIC SECTOR</span><ArrowUpRight size={20} /></div>
-                <div className="nile-feature-text">
-                  <h2>Digital government.<br />Real public impact.</h2>
-                  <p>Ministry of Local Government · Website modernization & AI integration</p>
-                </div>
-                <div className="nile-window">
-                  <div className="nile-window-bar"><i /><i /><i /><span>molg.go.ug · District Explorer</span></div>
-                  <Image src="/showcase/explorer.webp" alt="Actual Ministry of Local Government District Explorer interface" width={1280} height={830} sizes="(max-width: 800px) 90vw, 58vw" priority />
-                </div>
-              </a>
+              <Link className="nile-feature nile-feature-main" href="/projects/nileflow">
+                <div className="nile-feature-label"><span>01 / INTELLIGENT ASSISTANTS</span><ArrowUpRight size={20} /></div>
+                <div className="nile-feature-text"><h2>Better answers.<br />Closer to your customers.</h2><p>NileFlow · Website assistants, business knowledge and human handover</p></div>
+                <div className="nile-window"><div className="nile-window-bar"><i /><i /><i /><span>NileFlow · Website assistant</span></div><Image src="/showcase/nileflow.webp" alt="NileFlow website assistant interface" width={1280} height={830} sizes="(max-width: 800px) 90vw, 58vw" priority /></div>
+              </Link>
               <Link className="nile-feature nile-feature-stock" href="/projects/nilestock">
                 <div className="nile-feature-label"><span>02 / BUSINESS SOFTWARE</span><ArrowUpRight size={18} /></div>
                 <div className="nile-feature-text"><h2>NileStock</h2><p>Manage inventory, sales and profits.</p></div>
@@ -175,42 +170,6 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <section id="ministry" className="ministry-band">
-          <div className="corp-wrap ministry-grid">
-            <div className="ministry-copy">
-              <p className="kicker">
-                <i /> Client project · Public sector
-              </p>
-              <h2>Ministry of Local Government</h2>
-              <p>
-                We modernized the Ministry’s website and integrated NileFlow Go.
-                Citizens can explore district updates, find official
-                publications and ask questions about Ministry services.
-              </p>
-              <a className="corp-button aqua" href={ministryUrl}>
-                Visit the Ministry website <ArrowUpRight size={16} />
-              </a>
-              <a className="case-link" href="https://molg.go.ug/talk-to-us/">
-                Explore the Ministry assistant <ArrowUpRight size={15} />
-              </a>
-            </div>
-            <figure className="screen-frame">
-              <div className="screen-bar">
-                <i />
-                <i />
-                <i />
-                <span>molg.go.ug/explorer</span>
-              </div>
-              <Image
-                src="/showcase/explorer.webp"
-                alt="District Explorer on the Ministry of Local Government website"
-                width={1280}
-                height={830}
-                sizes="(max-width: 850px) 92vw, 48vw"
-              />
-            </figure>
-          </div>
-        </section>
         <section id="products" className="corp-wrap corp-section">
           <div className="corp-heading">
             <div>
@@ -234,7 +193,7 @@ export default function Home() {
                 >
                   <div className="product-picture">
                     <Image
-                      src={`/showcase/${slug}.webp`}
+                      src={`/showcase/${productScreens[slug]}.webp`}
                       alt={`${p.name} website`}
                       width={1280}
                       height={830}
@@ -253,23 +212,7 @@ export default function Home() {
               );
             })}
           </div>
-          <div className="more-products">
-            {projects
-              .filter((p) => !featured.includes(p.slug))
-              .map((p) => (
-                <Link href={`/projects/${p.slug}`} key={p.slug}>
-                  <Image
-                    src={p.logo}
-                    width={25}
-                    height={25}
-                    alt=""
-                    unoptimized
-                  />
-                  {p.name}
-                  <ArrowUpRight size={14} />
-                </Link>
-              ))}
-          </div>
+          <div className="more-products"><Link href="/projects#products">Explore our full product portfolio <ArrowUpRight size={16} /></Link></div>
         </section>
         <section id="academy" className="academy-outer">
           <div className="corp-wrap academy-grid">
@@ -311,7 +254,7 @@ export default function Home() {
             {[
               [
                 "Client projects",
-                "Public-sector website modernization and AI integration.",
+                "Website modernization and digital transformation projects.",
                 "/projects#clients",
               ],
               [
@@ -355,12 +298,13 @@ export default function Home() {
               </p>
               <h2>Research & updates</h2>
               <p>
-                Our forthcoming articles will cover practical AI, lessons from
-                software development and company news.
+                Practical guides to AI adoption, software development and digital growth for Ugandan organisations.
               </p>
+              <Link className="inline-action mt-5" href="/insights">Read our AI Insights <ArrowRight size={16} /></Link>
             </section>
           </div>
         </div>
+        <section className="corp-wrap corp-section"><div className="corp-heading"><div><p className="kicker"><i /> Practical guides</p><h2>Ideas for smarter business.</h2></div><Link href="/insights" className="inline-action">All articles <ArrowRight size={16} /></Link></div><div className="portfolio-links">{articles.slice(0,3).map(a=><Link key={a.slug} href={`/insights/${a.slug}`}><p className="kicker">{a.category}</p><h3>{a.title}<ArrowUpRight size={18}/></h3><p>{a.description}</p></Link>)}</div></section>
         <section className="corp-wrap corp-section corp-faq">
           <div>
             <p className="kicker">
