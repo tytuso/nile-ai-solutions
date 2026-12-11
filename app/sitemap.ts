@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { articles } from "@/lib/insights";
 import { projects } from "@/lib/projects";
 
 import { services } from "@/lib/services";
@@ -70,6 +71,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     ...projects.map((project) => ({ url: `${baseUrl}/projects/${project.slug}`, lastModified: new Date("2026-10-11"), changeFrequency: "monthly" as const, priority: 0.8 })),
+    {url: `${baseUrl}/insights`, lastModified: new Date('2026-12-11'), changeFrequency: 'weekly', priority: 0.8},
+    ...articles.map(a=>({url: `${baseUrl}/insights/${a.slug}`,lastModified:new Date(a.date),changeFrequency:'monthly' as const,priority:0.7})),
     ...servicePages,
   ];
 }
