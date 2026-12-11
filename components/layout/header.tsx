@@ -12,6 +12,7 @@ const navigation = [
   ["Products", "/#products"],
   ["Portfolio", "/projects"],
   ["Academy", "/#academy"],
+  ["Insights", "/insights"],
   ["About", "/#about"],
   ["Contact", "/#contact"],
 ];
