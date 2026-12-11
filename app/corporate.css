@@ -871,3 +871,5 @@
  .corp-home .tile-copy {padding:20px;}
 }
 @media(prefers-reduced-motion:reduce){.nile-feature{transition:none}.nile-feature:hover{transform:none}}
+
+.insight-article{max-width:790px;margin:0 auto;}.insight-article h1{font-size:clamp(36px,5vw,65px);font-weight:650;letter-spacing:-.055em;line-height:1.08;margin:18px 0}.insight-article .insight-meta{font-size:13px;color:var(--corp-secondary);margin:15px 0}.insight-article .insight-intro{font-size:21px;line-height:1.65;margin:30px 0;color:var(--corp-secondary)}.insight-article section{margin:34px 0}.corp-home .insight-article h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.035em;margin-bottom:12px}.insight-article section p{font-size:17px;line-height:1.85;color:var(--corp-secondary)}.insight-cta{padding:24px;border-radius:16px;background:var(--corp-pale);margin-top:30px;}.insight-cta .corp-button{margin:10px 8px 0 0}.corp-home #products .product-cards{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:850px){.corp-home #products .product-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.corp-home #products .product-cards{grid-template-columns:1fr}}
