@@ -19,6 +19,7 @@ const footerNavigation = [
   { name: "Products", href: "/#products" },
   { name: "Portfolio", href: "/projects" },
   { name: "Academy", href: "/#academy" },
+  { name: "AI Insights", href: "/insights" },
   { name: "About", href: "/#about" },
   { name: "Contact", href: "/#contact" },
 ];
