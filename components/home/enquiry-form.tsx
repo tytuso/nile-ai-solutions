@@ -1,5 +1,5 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useState, useRef, useEffect, type FormEvent } from "react";
 import { ArrowUpRight, Mail, Copy, Check } from "lucide-react";
 import { businessEmail, whatsappNumber } from "@/lib/site";
 import { WhatsApp } from "@/components/ui/whatsapp";
@@ -14,6 +14,13 @@ export function EnquiryForm({
   const [message, setMessage] = useState("");
   const [subject, setSubject] = useState("");
   const [copied, copy] = useState(false);
+  const draft = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (message && draft.current) {
+      draft.current.focus({ preventScroll: true });
+      draft.current.scrollIntoView({ block: "nearest" });
+    }
+  }, [message]);
   function prepare(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -127,7 +134,7 @@ export function EnquiryForm({
       )}
       <div aria-live="polite">
         {message && (
-          <div className="draft">
+          <div ref={draft} tabIndex={-1} className="draft">
             <strong>Your message</strong>
             <p>{message}</p>
             <div className="actions">

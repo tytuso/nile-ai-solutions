@@ -1,23 +1,14 @@
 "use client";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import { Search } from "lucide-react";
-export function SearchGuides({
-  titles,
-  children,
-}: {
-  titles: string[];
-  children: ReactNode;
-}) {
+import { Stories, type Story } from "./stories";
+export function SearchGuides({ items }: { items: Story[] }) {
   const [query, setQuery] = useState("");
-  const hidden = titles.flatMap((text, i) =>
-    query
-      .toLowerCase()
-      .trim()
-      .split(/\s+/)
-      .every((word) => text.toLowerCase().includes(word))
-      ? []
-      : [i + 1],
-  );
+  const words = query.toLowerCase().trim().split(/\s+/);
+  const results = items.filter((a) => {
+    const text = [a.title, a.description, a.category].join(" ").toLowerCase();
+    return words.every((word) => text.includes(word));
+  });
   return (
     <div className="guide-search">
       <label>
@@ -31,19 +22,13 @@ export function SearchGuides({
         />
       </label>
       <p role="status">
-        {hidden.length === titles.length
+        {results.length === 0
           ? "No guides found. Try another topic."
-          : titles.length - hidden.length + " guides"}
+          : results.length === 1
+            ? "1 guide"
+            : results.length + " guides"}
       </p>
-      <style>
-        {hidden
-          .map(
-            (i) =>
-              ".guide-search .stories > a:nth-child(" + i + "){display:none}",
-          )
-          .join("")}
-      </style>
-      {children}
+      <Stories items={results} />
     </div>
   );
 }

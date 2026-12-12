@@ -95,7 +95,9 @@ export default function Home() {
                 }
               >
                 <WhatsApp />
-                Chat on WhatsApp
+                <span>
+                  <span className="whatsapp-prefix">Chat on </span>WhatsApp
+                </span>
               </a>
             </div>
           </div>

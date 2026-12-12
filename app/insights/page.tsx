@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Stories } from "@/components/home/sections";
+
 import { articles } from "@/lib/insights";
 import { SearchGuides } from "@/components/home/search-guides";
 export const metadata: Metadata = {
@@ -22,12 +22,13 @@ export default function Insights() {
         <p>Compare costs, assess software and plan your next project.</p>
       </div>
       <SearchGuides
-        titles={articles.map(
-          (a) => a.title + " " + a.category + " " + a.description,
-        )}
-      >
-        <Stories />
-      </SearchGuides>
+        items={articles.map(({ title, slug, description, category }) => ({
+          title,
+          slug,
+          description,
+          category,
+        }))}
+      />
     </main>
   );
 }

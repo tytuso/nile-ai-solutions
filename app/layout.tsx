@@ -1,3 +1,4 @@
+import { SiteChat } from "@/components/ui/site-chat";
 import { offers } from "@/lib/corporate";
 import { getProject } from "@/lib/projects";
 import type { Metadata } from "next";
@@ -133,12 +134,7 @@ export default function RootLayout({
           <ScrollToTop />
         </ThemeProvider>
 
-        <script
-          id="nileflow-website-widget"
-          src="https://nileflow-five.vercel.app/widget/nileflow.js?v=715a80f"
-          data-widget-key="9f505426-fe5e-4165-b2f8-50a2beba96b6"
-          async
-        />
+        <SiteChat />
       </body>
     </html>
   );

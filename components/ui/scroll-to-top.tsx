@@ -28,6 +28,8 @@ export function ScrollToTop() {
     <button
       type="button"
       onClick={scrollToTop}
+      aria-hidden={!visible}
+      data-shown={visible}
       tabIndex={visible ? 0 : -1}
       aria-label="Scroll to top"
       className={`back-top fixed z-40 transition duration-300 ${

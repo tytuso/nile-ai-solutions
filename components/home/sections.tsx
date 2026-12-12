@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Mail, Clock, MapPin } from "lucide-react";
 import { offers } from "@/lib/corporate";
-import { articles } from "@/lib/insights";
+
 import {
   businessEmail,
   consultationUrl,
@@ -75,23 +75,7 @@ export function Ministry() {
   );
 }
 
-export function Stories({ items = articles }: { items?: typeof articles }) {
-  return (
-    <div className="stories">
-      {items.map((a) => (
-        <Link href={"/insights/" + a.slug} key={a.slug}>
-          <span>{a.category}</span>
-          <div>
-            <h3>{a.title}</h3>
-            <p>{a.description}</p>
-          </div>
-          <ArrowUpRight size={22} />
-        </Link>
-      ))}
-    </div>
-  );
-}
-
+export { Stories } from "./stories";
 export function Contact({ initial = "" }: { initial?: string }) {
   return (
     <section className="contact" id="contact">

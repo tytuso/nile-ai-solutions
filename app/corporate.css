@@ -83,6 +83,7 @@
 .watch {
   position: absolute;
   bottom: 39px;
+  isolation: isolate;
   right: 0;
   display: flex;
   align-items: center;
@@ -92,6 +93,14 @@
   font-weight: 620;
   letter-spacing: -0.01em;
   text-shadow: 0 2px 9px #011923ba;
+}
+.watch:before {
+  content: "";
+  position: absolute;
+  inset: -32px -60px;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, #00141d9c, transparent);
+  pointer-events: none;
 }
 .watch span {
   display: grid;
@@ -1087,7 +1096,7 @@ a.screen:hover img {
     padding: 56px 0 213px;
   }
   .river .landscape {
-    height: 70% !important;
+    height: 76% !important;
     top: auto !important;
     object-position: 91% 50%;
   }
@@ -1095,16 +1104,17 @@ a.screen:hover img {
     background:
       linear-gradient(
         180deg,
-        #031b28 30%,
-        #031b28e6 39%,
-        #031b2840 68%,
+        #031b28 24%,
+        #031b28d9 39%,
+        #031b2880 58%,
+        #031b2820 70%,
         transparent 78%,
         #021923ad
       ),
       linear-gradient(85deg, #021a2644, transparent);
   }
   .intro h1 {
-    font-size: clamp(40px, 11.9vw, 75px);
+    font-size: clamp(40px, 12.2vw, 75px);
     line-height: 1.035;
     margin: 22px 0 18px;
   }
@@ -1274,10 +1284,24 @@ a.screen:hover img {
     font-size: 15px;
   }
 }
+@media (max-width: 480px) {
+  .whatsapp-prefix {
+    display: none;
+  }
+  .intro .actions {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .intro .actions .btn {
+    width: 100%;
+    font-size: 14px;
+    padding-inline: 8px;
+  }
+}
 @media (max-width: 390px) {
-  .intro .btn {
+  .intro .actions .btn {
     font-size: 13px;
-    padding-inline: 12px;
+    padding-inline: 6px;
   }
   .product-line a:first-child svg {
     display: none;
@@ -1290,7 +1314,7 @@ a.screen:hover img {
   .origin {
     letter-spacing: 0.035em;
   }
-  .intro .btn {
+  .intro .actions .btn {
     font-size: 12px;
     padding-inline: 10px;
     gap: 5px;

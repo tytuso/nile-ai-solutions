@@ -642,3 +642,36 @@ main.min-h-screen article {
     scroll-behavior: auto !important;
   }
 }
+
+.floating-chat {
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  z-index: 39;
+  color: white;
+  background: #006f61;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  box-shadow: 0 5px 20px #021d3026;
+}
+.floating-chat:hover {
+  transform: translateY(-3px);
+}
+.floating-chat svg {
+  width: 25px;
+  height: 25px;
+}
+body:has(.river) .back-top[data-shown="false"] ~ .floating-chat {
+  display: none;
+}
+@media (max-width: 740px) {
+  .floating-chat {
+    bottom: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+  }
+}

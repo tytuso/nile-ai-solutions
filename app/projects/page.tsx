@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Ministry } from "@/components/home/sections";
+import { whatsappNumber } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { Workshop } from "@/components/home/workshop";
 export const metadata: Metadata = {
@@ -61,9 +62,19 @@ export default function ProjectsPage() {
             <p className="label">Built by Nile AI Solutions</p>
             <h2>Our products.</h2>
           </div>
-          <Link href="/#quotation" className="go">
-            Request a demo <ArrowRight size={17} />
-          </Link>
+          <a
+            href={
+              "https://wa.me/" +
+              whatsappNumber +
+              "?text=" +
+              encodeURIComponent(
+                "Hello Nile AI Solutions, I’d like to arrange a product demonstration.",
+              )
+            }
+            className="go"
+          >
+            Request a demo <ArrowUpRight size={17} />
+          </a>
         </div>
         {projects.map((p) => (
           <div key={p.slug} className="product-row">

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, Menu, X, ChevronDown } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
@@ -22,6 +23,7 @@ export function Header({
   services: Item[];
   products: Item[];
 }) {
+  const path = usePathname();
   const [open, setOpen] = useState("");
   const [mobile, setMobile] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -147,7 +149,14 @@ export function Header({
         </nav>
         <div className="mast-end">
           <ThemeToggle />
-          <Link href="/#quotation" className="btn ink">
+          <Link
+            href={
+              path === "/services" || path.startsWith("/services/")
+                ? "#quotation"
+                : "/#quotation"
+            }
+            className="btn ink"
+          >
             Get a quote <ArrowUpRight size={18} />
           </Link>
         </div>
