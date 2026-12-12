@@ -119,8 +119,8 @@ export default function RootLayout({
               href: "/services/" + o.path,
             }))}
             products={[
-              "nilestock",
               "nileflow",
+              "nilestock",
               "gulako",
               "applypilot",
               "zabuni-ai",

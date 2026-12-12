@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 export const alt =
-  "Nile AI Solutions — Websites, apps and AI for your business";
+  "Nile AI Solutions — AI agents and software for your business";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -49,7 +49,7 @@ export default async function Cover() {
           letterSpacing: -5,
         }}
       >
-        <span>Websites, apps & AI</span>
+        <span>AI agents & software</span>
         <span style={{ color: "#58edd4" }}>for your business.</span>
       </div>
       <div

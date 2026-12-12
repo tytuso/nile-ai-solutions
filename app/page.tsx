@@ -4,14 +4,10 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Globe2, Plus } from "lucide-react";
 import { WebsiteSchema } from "@/components/seo/website-schema";
 import { WhatsApp } from "@/components/ui/whatsapp";
+import { Orbit } from "@/components/home/orbit";
 import { Reel } from "@/components/home/reel";
 import { Workshop } from "@/components/home/workshop";
-import {
-  Contact,
-  Ministry,
-  ServicesList,
-  Stories,
-} from "@/components/home/sections";
+import { Contact, ServicesList, Stories } from "@/components/home/sections";
 import { getProject } from "@/lib/projects";
 import { articles } from "@/lib/insights";
 import { site, academyUrl, whatsappNumber, consultationUrl } from "@/lib/site";
@@ -23,6 +19,10 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
+  [
+    "What can an AI agent do for my business?",
+    "An agent can answer routine questions, collect details for a quote or search documents you approve. We agree on the information it can use, when it should hand over to a person and which actions need your approval.",
+  ],
   [
     "What does a website include?",
     "A complete website starts at UGX 230,000, including one year of hosting, an eligible domain and one month of complimentary updates. We agree on pages, features and renewal costs in the quotation.",
@@ -54,14 +54,6 @@ export default function Home() {
     <main id="main-content">
       <WebsiteSchema />
       <section className="river" id="home">
-        <Image
-          src="/showcase/current.webp"
-          alt=""
-          className="landscape"
-          fill
-          preload
-          unoptimized
-        />
         <div className="wrap hero-shell">
           <div className="intro">
             <p className="origin">
@@ -69,15 +61,13 @@ export default function Home() {
               Working worldwide
             </p>
             <h1>
-              Websites, apps
-              <br />
-              &amp; AI that grow
+              AI agents for
               <br />
               <em>your business.</em>
             </h1>
             <p className="lead">
-              We build custom software and automate everyday work for businesses
-              and public institutions in Uganda and beyond.
+              We build AI assistants, websites and custom apps that answer
+              enquiries, qualify leads and automate everyday work.
             </p>
             <div className="actions">
               <Link className="btn mint" href="#quotation">
@@ -101,7 +91,10 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <Reel />
+          <div className="orb-stage">
+            <Orbit />
+            <Reel />
+          </div>
         </div>
       </section>
       <nav className="product-line" aria-label="Featured products">
@@ -109,7 +102,7 @@ export default function Home() {
           <Link href="#products">
             Our products <ArrowRight size={16} />
           </Link>
-          {["nilestock", "nileflow", "gulako", "applypilot", "zabuni-ai"].map(
+          {["nileflow", "nilestock", "gulako", "applypilot", "zabuni-ai"].map(
             (slug) => {
               const p = getProject(slug)!;
               return (
@@ -128,6 +121,9 @@ export default function Home() {
           )}
         </div>
       </nav>
+      <div id="projects">
+        <Workshop />
+      </div>
       <section id="services" className="wrap section">
         <div className="heading">
           <div>
@@ -140,10 +136,7 @@ export default function Home() {
         </div>
         <ServicesList />
       </section>
-      <div className="wash" id="projects">
-        <Ministry />
-      </div>
-      <Workshop />
+
       <section className="wrap section split academy" id="academy">
         <div className="copy">
           <p className="label">Nile AI Academy</p>
@@ -176,7 +169,14 @@ export default function Home() {
           />
         </a>
       </section>
-      <section className="wash" id="about">
+      <section className="about-river" id="about">
+        <Image
+          src="/showcase/current.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          unoptimized
+        />
         <div className="wrap section about-grid">
           <div>
             <p className="label">About Nile AI Solutions</p>
@@ -188,13 +188,14 @@ export default function Home() {
           </div>
           <div>
             <p>
-              We’re a Ugandan software company. We build and support our own
-              products alongside client projects, from retail systems for
-              shopkeepers to digital services for public institutions.
+              Nile AI Solutions is an AI and software agency based in Uganda. We
+              build and support our own products, including NileFlow and
+              NileStock, alongside custom systems for clients.
             </p>
             <p>
-              We start with a task you want to improve, agree on a scope and
-              give you a working preview to review before launch.
+              We start with a task your team wants to improve. Together we agree
+              on the scope, test a working preview and decide what’s ready to
+              launch.
             </p>
             <Link href="/projects" className="go">
               See our work <ArrowRight size={18} />
@@ -212,7 +213,7 @@ export default function Home() {
             All guides <ArrowRight size={18} />
           </Link>
         </div>
-        <Stories items={[articles[1], articles[2], articles[5]]} />
+        <Stories items={[articles[2], articles[3], articles[1]]} />
       </section>
       <section className="wrap section faq">
         <div>

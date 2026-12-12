@@ -1,37 +1,92 @@
-/* The hero artwork is decorative. All messaging and actions remain HTML. */
+/* The home masthead shares the night sky with the agent visual. */
+body:has(.river) .mast {
+  --background: #04111f;
+  --foreground: #f0fbff;
+  --surface: #0c2232;
+  --surface-soft: #143449;
+  --border: #ffffff22;
+  --sea: var(--mint);
+  color: var(--foreground);
+  box-shadow: 0 1px 0 #b3dbff1c;
+}
+body:has(.river) .mast .ink:hover {
+  background: var(--mint);
+}
+body:has(.river) .mast :focus-visible {
+  outline-color: var(--mint);
+}
 .river {
   isolation: isolate;
   position: relative;
   overflow: hidden;
   color: white;
-  background: #031b28;
-}
-.river .landscape {
-  object-fit: cover;
-  object-position: 62% 50%;
-  z-index: -3;
-}
-.river:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
   background:
-    linear-gradient(
-      90deg,
-      #011923b8 0%,
-      #00172883 32%,
-      #0020360a 67%,
-      transparent 83%
-    ),
-    linear-gradient(0deg, #03192450, transparent 22%);
+    radial-gradient(ellipse 65% 130% at 78% 52%, #0733547a, transparent 70%),
+    #04111f;
 }
 .hero-shell {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: clamp(585px, 45.5vw, 780px);
-  padding: clamp(65px, 5.5vw, 100px) 0;
+  min-height: clamp(570px, 44.5vw, 740px);
+  padding: 75px 0;
+}
+.intro {
+  position: relative;
+  z-index: 1;
+  width: 51%;
+}
+.orb-stage {
+  position: absolute;
+  inset: 0 -4% 0 auto;
+  width: 56%;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.orb {
+  width: 100%;
+  aspect-ratio: 900 / 780;
+  position: relative;
+  max-width: 852px;
+  mix-blend-mode: screen;
+}
+.orb img,
+.orb canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: radial-gradient(
+    ellipse closest-side,
+    black 75%,
+    transparent 100%
+  );
+}
+.orb canvas {
+  mix-blend-mode: screen;
+}
+.motion-control {
+  position: absolute;
+  bottom: 6%;
+  right: 8%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ffffff42;
+  border-radius: 50%;
+  color: white;
+}
+.motion-control:hover {
+  background: #ffffff1c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-control,
+  .orb canvas {
+    display: none;
+  }
 }
 .origin {
   font-size: 12px;
@@ -51,22 +106,30 @@
   background: var(--mint);
 }
 .intro h1 {
-  font-size: clamp(67px, 6.03vw, 101px);
+  font-size: clamp(62px, 6.22vw, 94px);
   letter-spacing: -0.062em;
   line-height: 1.01;
-  font-weight: 590;
-  margin: 25px 0 22px;
+  font-weight: 600;
+  margin: 28px 0 25px;
 }
 .intro em {
   font-style: normal;
   color: var(--mint);
+  background: linear-gradient(104deg, #69ffda 4%, #34e5d5 49%, #59bdff 99%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) {
+  .intro em {
+    -webkit-text-fill-color: currentColor;
+  }
 }
 .lead {
   font-size: clamp(18px, 1.37vw, 22px);
   line-height: 1.53;
-  color: #e2edef;
+  color: #c2d3e0;
   font-weight: 420;
-  max-width: 28em;
+  max-width: 26.4em;
   letter-spacing: -0.01em;
 }
 .intro .actions {
@@ -82,56 +145,59 @@
 }
 .watch {
   position: absolute;
-  bottom: 39px;
-  isolation: isolate;
-  right: 0;
+  bottom: clamp(23px, 3.7vw, 65px);
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #fff;
+  background: linear-gradient(118deg, #143d54bb, #061323df);
+  padding: 7px 18px 7px 8px;
+  border: 1px solid #d6ffff59;
+  border-radius: 50px;
+  box-shadow:
+    0 7px 20px #01061055,
+    inset 0 1px #ffffff15;
+  backdrop-filter: blur(18px);
   font-size: 14px;
-  font-weight: 620;
-  letter-spacing: -0.01em;
-  text-shadow: 0 2px 9px #011923ba;
-}
-.watch:before {
-  content: "";
-  position: absolute;
-  inset: -32px -60px;
-  z-index: -1;
-  background: radial-gradient(ellipse closest-side, #00141d9c, transparent);
-  pointer-events: none;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 .watch span {
+  width: 35px;
+  height: 35px;
   display: grid;
   place-items: center;
-  flex-shrink: 0;
-  width: 47px;
-  height: 47px;
-  border: 1px solid #ffffffac;
-  background: #05222d63;
-  backdrop-filter: blur(10px);
   border-radius: 50%;
-  transition:
-    background 0.25s,
-    color 0.25s;
+  background: #eefffe;
+  color: #05182b;
 }
-.watch span svg {
+.watch svg {
+  width: 15px;
   margin-left: 2px;
 }
 .watch small {
   font-size: 12px;
+  color: #cae1f3;
   padding-left: 12px;
-  border-left: 1px solid #ffffff85;
-  font-variant-numeric: tabular-nums;
+  border-left: 1px solid #ffffff55;
+}
+.watch:hover {
+  border-color: var(--mint);
+  transform: translateY(-2px);
 }
 .watch:hover span {
   background: var(--mint);
-  color: #051f27;
 }
 .product-line {
-  border-bottom: 1px solid var(--border);
+  background: #061625;
+  color: #f1f7fb;
+  --muted: #aac4d8;
+  --sea: var(--mint);
+  border-top: 1px solid #d3e9ff26;
 }
+.product-line img {
+  box-shadow: 0 0 0 1px #ffffff2b;
+}
+
 .product-line .wrap,
 .product-line a {
   display: flex;
@@ -179,9 +245,6 @@
   .intro {
     animation-duration: 0.65s;
   }
-  .landscape {
-    animation: arrive 4.8s cubic-bezier(0.18, 0.68, 0.32, 1) both;
-  }
   @keyframes rise {
     from {
       opacity: 0;
@@ -189,14 +252,6 @@
     }
     to {
       opacity: 1;
-      transform: none;
-    }
-  }
-  @keyframes arrive {
-    from {
-      transform: scale(1.038);
-    }
-    to {
       transform: none;
     }
   }
@@ -933,9 +988,16 @@ a.screen:hover img {
 }
 @media (min-width: 1051px) and (max-height: 790px) {
   .hero-shell {
-    min-height: clamp(525px, 74vh, 585px);
+    min-height: clamp(495px, 73vh, 580px);
     padding: 52px 0;
   }
+  .orb {
+    max-width: min(52vw, 82vh);
+  }
+  .watch {
+    bottom: 24px;
+  }
+
   .intro h1 {
     font-size: clamp(66px, 5.45vw, 78px);
     margin: 18px 0;
@@ -952,7 +1014,7 @@ a.screen:hover img {
 }
 @media (max-width: 1050px) {
   .intro h1 {
-    font-size: clamp(59px, 7.1vw, 74px);
+    font-size: clamp(48px, 6.7vw, 70px);
   }
   .hero-shell {
     min-height: 555px;
@@ -963,10 +1025,44 @@ a.screen:hover img {
   .watch {
     bottom: 28px;
   }
-  .river:after {
-    background:
-      linear-gradient(90deg, #011923e0, #0018287d 48%, transparent 90%),
-      linear-gradient(0deg, #03192488, transparent 22%);
+  .origin {
+    font-size: 10px;
+    gap: 9px;
+  }
+  .intro .btn {
+    font-size: 14px;
+    min-height: 48px;
+    padding: 12px 15px;
+    gap: 8px;
+  }
+  .intro .actions {
+    gap: 10px;
+  }
+  .intro .lead {
+    font-size: 17px;
+  }
+  .orb-stage {
+    right: -5%;
+  }
+  .motion-control {
+    right: 10%;
+    bottom: 4%;
+  }
+  @media (min-width: 741px) and (max-width: 900px) {
+    .whatsapp-prefix {
+      display: none;
+    }
+    .intro .btn {
+      padding-inline: 12px;
+      font-size: 13px;
+    }
+    .hero-shell {
+      min-height: 490px;
+    }
+    .origin {
+      letter-spacing: 0.08em;
+      font-size: 9px;
+    }
   }
   .product-line a {
     font-size: 17px;
@@ -1091,30 +1187,35 @@ a.screen:hover img {
 }
 @media (max-width: 740px) {
   .hero-shell {
-    align-items: start;
+    display: flex;
+    flex-direction: column;
     min-height: 0;
-    padding: 56px 0 213px;
+    padding: 48px 0 23px;
   }
-  .river .landscape {
-    height: 76% !important;
-    top: auto !important;
-    object-position: 91% 50%;
+  .intro {
+    width: 100%;
   }
-  .river:after {
-    background:
-      linear-gradient(
-        180deg,
-        #031b28 24%,
-        #031b28d9 39%,
-        #031b2880 58%,
-        #031b2820 70%,
-        transparent 78%,
-        #021923ad
-      ),
-      linear-gradient(85deg, #021a2644, transparent);
+  .orb-stage {
+    position: relative;
+    inset: auto;
+    width: min(114%, 490px);
+    margin-top: 5px;
+    padding: 0 0 15px;
+  }
+  .orb {
+    width: 100%;
+  }
+  .motion-control {
+    right: 8%;
+    bottom: -3%;
+    width: 38px;
+    height: 38px;
+  }
+  .intro .lead {
+    font-size: clamp(16px, 4.12vw, 19px);
   }
   .intro h1 {
-    font-size: clamp(40px, 12.2vw, 75px);
+    font-size: clamp(39px, 12.5vw, 72px);
     line-height: 1.035;
     margin: 22px 0 18px;
   }
@@ -1148,15 +1249,14 @@ a.screen:hover img {
     gap: 10px;
   }
   .watch {
-    bottom: 22px;
-    left: 0;
-    right: auto;
+    bottom: 0;
+    gap: 9px;
     font-size: 13px;
-    gap: 10px;
+    padding: 6px 14px 6px 7px;
   }
   .watch span {
-    width: 42px;
-    height: 42px;
+    width: 32px;
+    height: 32px;
   }
   .product-line a {
     font-size: clamp(14px, 3.7vw, 19px);
@@ -1336,5 +1436,93 @@ a.screen:hover img {
   }
   .basket-summary b {
     font-size: 14px;
+  }
+}
+
+/* The interactive product tour follows the product links on the landing page. */
+#projects .lab {
+  color: var(--foreground);
+  background: var(--surface-soft);
+  --sea: #006d67;
+}
+.dark #projects .lab {
+  --sea: var(--mint);
+}
+#projects .lab-grid {
+  border-color: var(--border);
+}
+#projects .lab-intro > p {
+  color: var(--muted);
+}
+#projects .switcher {
+  border-color: color-mix(in srgb, var(--foreground) 28%, transparent);
+}
+#projects .switcher button[aria-pressed="true"],
+#projects .lab-intro .btn {
+  background: var(--foreground);
+  color: var(--background);
+}
+#projects .sample {
+  box-shadow:
+    0 18px 75px #08304810,
+    0 0 0 1px #04354314;
+}
+#projects .lab :focus-visible {
+  outline-color: #1689ba;
+}
+.academy {
+  border-top: 1px solid var(--border);
+}
+.about-river {
+  position: relative;
+  background: #061a27;
+  isolation: isolate;
+  color: white;
+  --muted: #c2d3e0;
+  --sea: var(--mint);
+  --foreground: white;
+}
+.about-river > img {
+  object-fit: cover;
+  object-position: 65% 55%;
+  z-index: -2;
+}
+.about-river:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #021322fd, #001624c7 47%, transparent 90%);
+}
+.about-grid {
+  grid-template-columns: minmax(0, 625px);
+  gap: 34px;
+}
+.about-grid > div + div p:first-child {
+  font-size: clamp(19px, 1.5vw, 23px);
+}
+@media (max-width: 850px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-river:before {
+    background: linear-gradient(
+      0deg,
+      #021322 0%,
+      #021322dc 63%,
+      transparent 100%
+    );
+  }
+  .about-river > img {
+    object-position: 95% 15%;
+    height: 60% !important;
+  }
+  .about-grid {
+    padding-top: 190px;
+  }
+}
+@media (min-width: 850px) and (max-width: 1100px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 56%);
   }
 }

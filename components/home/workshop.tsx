@@ -11,6 +11,7 @@ import {
   RotateCcw,
   ShoppingBag,
 } from "lucide-react";
+import { consultationUrl } from "@/lib/site";
 import { getProject } from "@/lib/projects";
 
 const questions = [
@@ -117,14 +118,14 @@ function SaleDemo() {
 
 const demos = [
   [
+    "nileflow",
+    "Answer an enquiry.",
+    "Choose a question to see how NileFlow can guide visitors from a pricing enquiry to a conversation with your team.",
+  ],
+  [
     "nilestock",
     "Record a sale.",
     "Change the quantity, make a sample sale and see how the stock count and sales total change together.",
-  ],
-  [
-    "nileflow",
-    "Ask a question.",
-    "Choose a question to see how a website assistant can use published information to guide a visitor.",
   ],
 ];
 export function Workshop({ id = "products" }: { id?: string }) {
@@ -136,8 +137,8 @@ export function Workshop({ id = "products" }: { id?: string }) {
       <div className="wrap">
         <div className="heading">
           <div>
-            <p className="label">Our products</p>
-            <h2>Try it for yourself.</h2>
+            <p className="label">Product demos</p>
+            <h2>See the software at work.</h2>
           </div>
           <Link className="go" href="/projects#products">
             All products <ArrowRight size={18} />
@@ -160,9 +161,15 @@ export function Workshop({ id = "products" }: { id?: string }) {
             <h3>{title}</h3>
             <p>{copy}</p>
             <div className="actions">
-              <a className="btn mint" href={p.url}>
-                Open {p.name} <ArrowUpRight size={18} />
-              </a>
+              {id === "products" && slug === "nileflow" ? (
+                <a className="btn mint" href={consultationUrl}>
+                  Book a free AI consultation <ArrowUpRight size={18} />
+                </a>
+              ) : (
+                <a className="btn mint" href={p.url}>
+                  Open {p.name} <ArrowUpRight size={18} />
+                </a>
+              )}
               <Link href={"/projects/" + p.slug} className="go">
                 Features <ArrowRight size={16} />
               </Link>
@@ -172,9 +179,11 @@ export function Workshop({ id = "products" }: { id?: string }) {
             <div className="sample-title">
               <Image src={p.logo} alt="" unoptimized width={28} height={28} />
               {p.name}
-              <small>{selected ? "Scripted example" : "Sample data"}</small>
+              <small>
+                {slug === "nileflow" ? "Scripted example" : "Sample data"}
+              </small>
             </div>
-            {selected ? <AssistantDemo /> : <SaleDemo />}
+            {slug === "nileflow" ? <AssistantDemo /> : <SaleDemo />}
           </div>
         </div>
       </div>

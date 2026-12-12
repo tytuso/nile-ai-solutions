@@ -15,12 +15,6 @@ import {
 
 const frames = [
   [
-    "explorer",
-    "Ministry of Local Government",
-    "Find a local government office online.",
-    "/projects#clients",
-  ],
-  [
     "nileflow",
     "NileFlow",
     "Answer a visitor’s question and pass the conversation to a person.",
@@ -43,6 +37,12 @@ const frames = [
     "ApplyPilot",
     "Compare a CV with a job description.",
     "/projects/applypilot",
+  ],
+  [
+    "zabuni",
+    "Zabuni AI",
+    "Find relevant tenders and review bid requirements.",
+    "/projects/zabuni-ai",
   ],
 ];
 export function Reel() {
@@ -98,7 +98,7 @@ export function Reel() {
         {show && (
           <div className="player">
             <div className="player-bar">
-              <span>Nile AI Solutions &nbsp; / &nbsp; Selected work</span>
+              <span>Nile AI Solutions &nbsp; / &nbsp; Product showreel</span>
               <button
                 onClick={() => modal.current?.close()}
                 aria-label="Close showreel"

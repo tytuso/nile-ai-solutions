@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { Ministry } from "@/components/home/sections";
+import { Ministry } from "@/components/projects/ministry";
 import { whatsappNumber } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { Workshop } from "@/components/home/workshop";
