@@ -19,8 +19,6 @@ import {
   Zap,
 } from "lucide-react";
 
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
 
 export const metadata: Metadata = {
   title: "AI Automation Uganda | Business & Workflow Automation",
@@ -239,8 +237,8 @@ export default function AiAutomationUgandaPage() {
   };
 
   return (
-    <main id="main-content" className="min-h-screen">
-      <Header />
+    <main id="main-content" className="regional min-h-screen">
+
 
       <script
         type="application/ld+json"
@@ -570,7 +568,7 @@ export default function AiAutomationUgandaPage() {
         </div>
       </section>
 
-      <Footer />
+
     </main>
   );
 }

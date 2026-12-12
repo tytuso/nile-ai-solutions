@@ -1,359 +1,238 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Plus,
-  MessageCircle,
-  Mail,
-  MapPin,
-} from "lucide-react";
-import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
+import { ArrowRight, ArrowUpRight, Globe2, Plus } from "lucide-react";
 import { WebsiteSchema } from "@/components/seo/website-schema";
-import { EnquiryForm } from "@/components/home/enquiry-form";
-import { projects } from "@/lib/projects";
-import { offers, productScreens } from "@/lib/corporate";
-import { articles } from "@/lib/insights";
+import { WhatsApp } from "@/components/ui/whatsapp";
+import { Reel } from "@/components/home/reel";
+import { Workshop } from "@/components/home/workshop";
 import {
-  site,
-  academyUrl,
-  businessEmail,
-  consultationUrl,
-  whatsappNumber,
-} from "@/lib/site";
+  Contact,
+  Ministry,
+  ServicesList,
+  Stories,
+} from "@/components/home/sections";
+import { getProject } from "@/lib/projects";
+import { articles } from "@/lib/insights";
+import { site, academyUrl, whatsappNumber, consultationUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: site.title,
-  },
+  title: { absolute: site.title },
   description: site.description,
   alternates: { canonical: "/" },
-  openGraph: {
-    title: site.title,
-    description: site.description,
-    siteName: site.name,
-    url: "/",
-  },
 };
+
 const faqs = [
   [
-    "What AI solutions can Nile AI Solutions build for my business?",
-    "We build AI assistants, business automation, company websites, web applications, business management systems and progressive web apps for organisations in Uganda and across Africa. We start with what your customers or team need to do, then recommend the right scope.",
+    "What does a website include?",
+    "A complete website starts at UGX 230,000, including one year of hosting, an eligible domain and one month of complimentary updates. We agree on pages, features and renewal costs in the quotation.",
   ],
   [
-    "Are Nile AI, Nile AI Solutions and Nile SI Solutions the same company?",
-    "Yes. Nile AI Solutions is our company name, often shortened to Nile AI. Nile SI Solutions refers to the same team’s Super Intelligence vision. Our products, services and contact details are all here at nileai.solutions.",
+    "Can you improve our current website or app?",
+    "Yes. Share the link and tell us where visitors get stuck or which tasks take too long. We can review the design, mobile experience, speed and workflow before recommending changes.",
   ],
   [
-    "Can you improve a website or system I already have?",
-    "Yes. We can review your current website or system and discuss improvements to its design, mobile experience, performance and workflows. Share the existing link when you contact us.",
+    "Do you take on international projects?",
+    "Yes. We work remotely from Uganda. Tell us your time zone and preferred currency so we can agree on communication, review dates and a written quote.",
   ],
   [
-    "How much will my project cost?",
-    "Cost depends on the pages, features, integrations and level of support you need. Tell us your requirements and budget, and we will provide a scoped quotation before development begins.",
+    "How do I know if I need custom software?",
+    "Start with a task your team repeats. If an existing product covers it, try that first. A custom application makes sense when you need specific approvals, reports or connections to other systems.",
   ],
   [
-    "Do you work with businesses outside Uganda?",
-    "Yes. We are based in Uganda and can work remotely with clients elsewhere. We agree on requirements, communication and delivery milestones at the start.",
+    "How does the free AI consultation work?",
+    "Send us a short description of the task you have in mind. In 20 minutes, we can discuss what information is available, what an AI tool could handle and where your team needs to stay involved.",
   ],
   [
-    "What happens after the website launches?",
-    "We agree on handover, hosting and any ongoing maintenance before launch. Training, updates and further improvements can be included in the project scope.",
+    "What happens after launch?",
+    "We agree on hosting, handover and support before launch. We can include training, ongoing maintenance or additional features in the scope.",
   ],
 ];
 
-const featured = ["nilestock", "gulako", "applypilot", "nileflow", "zabuni-ai"];
-const whatsapp = `https://wa.me/${whatsappNumber}`;
-
 export default function Home() {
   return (
-    <>
-      <Header />
+    <main id="main-content">
       <WebsiteSchema />
-      <main id="main-content" className="corp-home">
-        <section id="home" className="nile-intro">
-          <div className="corp-wrap nile-intro-inner">
-            <div className="nile-intro-copy">
-              <p className="nile-pill"><span /> AI, software & digital transformation · Uganda</p>
-              <h1>Building a smarter<br className="nile-desktop-break" /> <em>digital future.</em></h1>
-              <p className="nile-lead">
-                From your first website to intelligent business systems, we build
-                technology that helps people and organisations do more.
-              </p>
-              <div className="corp-actions">
-                <Link href="#quotation" className="corp-button primary">
-                  Request a quotation <ArrowUpRight size={18} />
-                </Link>
-                <a href={consultationUrl} className="corp-button outline">
-                  Book a free consultation <ArrowRight size={17} />
-                </a>
-              </div>
-              <a href={whatsapp} className="whatsapp-link">
-                <MessageCircle size={17} /> Talk to us on WhatsApp
+      <section className="river" id="home">
+        <Image
+          src="/showcase/current.webp"
+          alt=""
+          className="landscape"
+          fill
+          preload
+          unoptimized
+        />
+        <div className="wrap hero-shell">
+          <div className="intro">
+            <p className="origin">
+              <Globe2 size={17} strokeWidth={1.7} /> Based in Uganda <i />{" "}
+              Working worldwide
+            </p>
+            <h1>
+              Websites, apps
+              <br />
+              &amp; AI that grow
+              <br />
+              <em>your business.</em>
+            </h1>
+            <p className="lead">
+              We build custom software and automate everyday work for businesses
+              and public institutions in Uganda and beyond.
+            </p>
+            <div className="actions">
+              <Link className="btn mint" href="#quotation">
+                Start a project <ArrowUpRight size={19} />
+              </Link>
+              <a
+                className="btn glass-btn"
+                href={
+                  "https://wa.me/" +
+                  whatsappNumber +
+                  "?text=" +
+                  encodeURIComponent(
+                    "Hello Nile AI Solutions, I’d like to discuss a project.",
+                  )
+                }
+              >
+                <WhatsApp />
+                Chat on WhatsApp
               </a>
             </div>
-            <div className="nile-showcase-label">
-              <span><i /> TECHNOLOGY IN ACTION</span>
-              <span>Designed and built by Nile AI Solutions</span>
-            </div>
-            <div className="nile-showcase">
-              <Link className="nile-feature nile-feature-main" href="/projects/nileflow">
-                <div className="nile-feature-label"><span>01 / INTELLIGENT ASSISTANTS</span><ArrowUpRight size={20} /></div>
-                <div className="nile-feature-text"><h2>Better answers.<br />Closer to your customers.</h2><p>NileFlow · Website assistants, business knowledge and human handover</p></div>
-                <div className="nile-window"><div className="nile-window-bar"><i /><i /><i /><span>NileFlow · Website assistant</span></div><Image src="/showcase/nileflow.webp" alt="NileFlow website assistant interface" width={1280} height={830} sizes="(max-width: 800px) 90vw, 58vw" priority /></div>
-              </Link>
-              <Link className="nile-feature nile-feature-stock" href="/projects/nilestock">
-                <div className="nile-feature-label"><span>02 / BUSINESS SOFTWARE</span><ArrowUpRight size={18} /></div>
-                <div className="nile-feature-text"><h2>NileStock</h2><p>Manage inventory, sales and profits.</p></div>
-                <div className="nile-mini-window"><Image src="/showcase/nilestock.webp" alt="NileStock product interface" width={1280} height={830} sizes="(max-width: 800px) 90vw, 32vw" /></div>
-              </Link>
-              <Link className="nile-feature nile-feature-gulako" href="/projects/gulako">
-                <div className="nile-feature-label"><span>03 / DIGITAL COMMERCE</span><ArrowUpRight size={18} /></div>
-                <div className="nile-feature-text"><h2>Gulako</h2><p>Give your business an online shop.</p></div>
-                <div className="nile-mini-window"><Image src="/showcase/gulako.webp" alt="Gulako online shop interface" width={1280} height={830} sizes="(max-width: 800px) 90vw, 32vw" /></div>
-              </Link>
-            </div>
           </div>
-        </section>
-        <div className="product-ribbon">
-          <div className="corp-wrap">
-            <span className="ribbon-label">Our products</span>
-            {["nilestock", "gulako", "applypilot", "zabuni-ai", "nileflow"].map(
-              (slug) => {
-                const p = projects.find((p) => p.slug === slug)!;
-                return (
-                  <Link href={`/projects/${p.slug}`} key={slug}>
-                    <Image
-                      src={p.logo}
-                      alt=""
-                      width={24}
-                      height={24}
-                      unoptimized
-                    />
-                    {p.name}
-                  </Link>
-                );
-              },
-            )}
-          </div>
+          <Reel />
         </div>
-        <section id="services" className="corp-wrap corp-section">
-          <div className="corp-heading">
-            <div>
-              <p className="kicker">
-                <i /> Services
-              </p>
-              <h2>What we can build for you.</h2>
-            </div>
-            <Link className="inline-action" href="/services">
-              All services <ArrowRight size={16} />
-            </Link>
-          </div>
-          <div className="offer-grid">
-            {offers.map(({ title, text, price, path, icon: Icon }) => (
-              <Link
-                href={`/services/${path}`}
-                className="offer-card"
-                key={title}
-              >
-                <div className="offer-icon">
-                  <Icon size={24} />
-                  <ArrowUpRight size={16} />
-                </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <strong>{price}</strong>
-              </Link>
-            ))}
-          </div>
-        </section>
-        <section id="products" className="corp-wrap corp-section">
-          <div className="corp-heading">
-            <div>
-              <p className="kicker">
-                <i /> Product ecosystem
-              </p>
-              <h2>Software you can use today.</h2>
-            </div>
-            <Link className="inline-action" href="/projects#products">
-              All products <ArrowRight size={16} />
-            </Link>
-          </div>
-          <div className="product-cards">
-            {featured.map((slug) => {
-              const p = projects.find((p) => p.slug === slug)!;
+      </section>
+      <nav className="product-line" aria-label="Featured products">
+        <div className="wrap">
+          <Link href="#products">
+            Our products <ArrowRight size={16} />
+          </Link>
+          {["nilestock", "nileflow", "gulako", "applypilot", "zabuni-ai"].map(
+            (slug) => {
+              const p = getProject(slug)!;
               return (
-                <Link
-                  href={`/projects/${slug}`}
-                  className={`product-tile tile-${slug}`}
-                  key={slug}
-                >
-                  <div className="product-picture">
-                    <Image
-                      src={`/showcase/${productScreens[slug]}.webp`}
-                      alt={`${p.name} website`}
-                      width={1280}
-                      height={830}
-                      sizes="(max-width: 700px) 90vw, 30vw"
-                    />
-                  </div>
-                  <div className="tile-copy">
-                    <small>{p.category}</small>
-                    <h3>
-                      {p.name}
-                      <ArrowUpRight size={19} />
-                    </h3>
-                    <p>{p.description}</p>
-                  </div>
+                <Link key={slug} href={"/projects/" + slug}>
+                  <Image
+                    alt=""
+                    src={p.logo}
+                    width={33}
+                    height={33}
+                    unoptimized
+                  />
+                  {p.name}
                 </Link>
               );
-            })}
+            },
+          )}
+        </div>
+      </nav>
+      <section id="services" className="wrap section">
+        <div className="heading">
+          <div>
+            <p className="label">Services & pricing</p>
+            <h2>What can we build for you?</h2>
           </div>
-          <div className="more-products"><Link href="/projects#products">Explore our full product portfolio <ArrowUpRight size={16} /></Link></div>
-        </section>
-        <section id="academy" className="academy-outer">
-          <div className="corp-wrap academy-grid">
-            <div>
-              <p className="kicker">
-                <i /> Education & professional training
-              </p>
-              <h2>Nile AI Academy</h2>
-              <p>
-                Practical AI training for students, educators and professionals.
-                Explore school workshops, AI clubs and individual programmes
-                built around the work you want to do.
-              </p>
-              <a className="corp-button primary" href={academyUrl}>
-                Explore the Academy <ArrowUpRight size={16} />
-              </a>
-            </div>
-            <a href={academyUrl} className="academy-image">
-              <Image
-                src="/showcase/academy.webp"
-                width={1280}
-                height={830}
-                sizes="(max-width: 850px) 90vw, 43vw"
-                alt="Nile AI Academy programme website"
-              />
+          <Link className="go" href="/services">
+            Explore services <ArrowRight size={18} />
+          </Link>
+        </div>
+        <ServicesList />
+      </section>
+      <div className="wash" id="projects">
+        <Ministry />
+      </div>
+      <Workshop />
+      <section className="wrap section split academy" id="academy">
+        <div className="copy">
+          <p className="label">Nile AI Academy</p>
+          <h2>Learn AI by using it.</h2>
+          <p>
+            Bring a real task to a training session. Practise preparing a
+            lesson, researching a topic or drafting a report, then learn how to
+            check the result.
+          </p>
+          <p>
+            Individual programmes cost UGX 200,000–500,000. We also offer school
+            workshops, AI clubs and staff training.
+          </p>
+          <div className="actions">
+            <a className="btn ink" href={academyUrl}>
+              Explore the Academy <ArrowUpRight size={17} />
             </a>
-          </div>
-        </section>
-        <section id="projects" className="corp-wrap corp-section">
-          <div className="corp-heading">
-            <div>
-              <p className="kicker">
-                <i /> Portfolio
-              </p>
-              <h2>Explore our work.</h2>
-            </div>
-          </div>
-          <div className="portfolio-links">
-            {[
-              [
-                "Client projects",
-                "Website modernization and digital transformation projects.",
-                "/projects#clients",
-              ],
-              [
-                "Internal products",
-                "Our own software for retail, recruitment, education and more.",
-                "/projects#products",
-              ],
-              [
-                "Demonstrations",
-                "Explore a retail workspace before choosing a system.",
-                "/projects#demonstrations",
-              ],
-            ].map(([name, desc, href]) => (
-              <Link href={href} key={name}>
-                <h3>
-                  {name}
-                  <ArrowUpRight size={18} />
-                </h3>
-                <p>{desc}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-        <div className="about-band">
-          <div className="corp-wrap about-insights">
-            <section id="about">
-              <p className="kicker">
-                <i /> About us
-              </p>
-              <h2>Artificial intelligence. Human purpose.</h2>
-              <p>
-                Nile AI Solutions designs and develops software for African
-                businesses and public institutions. Our experience building and
-                supporting our own products shapes how we scope, test and
-                deliver client projects.
-              </p>
-            </section>
-            <section id="insights">
-              <p className="kicker">
-                <i /> AI Insights
-              </p>
-              <h2>Research & updates</h2>
-              <p>
-                Practical guides to AI adoption, software development and digital growth for Ugandan organisations.
-              </p>
-              <Link className="inline-action mt-5" href="/insights">Read our AI Insights <ArrowRight size={16} /></Link>
-            </section>
+            <Link href="/services/ai-consulting-training" className="go">
+              Training enquiries <ArrowRight size={17} />
+            </Link>
           </div>
         </div>
-        <section className="corp-wrap corp-section"><div className="corp-heading"><div><p className="kicker"><i /> Practical guides</p><h2>Ideas for smarter business.</h2></div><Link href="/insights" className="inline-action">All articles <ArrowRight size={16} /></Link></div><div className="portfolio-links">{articles.slice(0,3).map(a=><Link key={a.slug} href={`/insights/${a.slug}`}><p className="kicker">{a.category}</p><h3>{a.title}<ArrowUpRight size={18}/></h3><p>{a.description}</p></Link>)}</div></section>
-        <section className="corp-wrap corp-section corp-faq">
+        <a className="screen" href={academyUrl}>
+          <Image
+            src="/showcase/academy.webp"
+            width={1280}
+            height={830}
+            sizes="(max-width:800px) 92vw, 48vw"
+            alt="Visit the Nile AI Academy website"
+          />
+        </a>
+      </section>
+      <section className="wash" id="about">
+        <div className="wrap section about-grid">
           <div>
-            <p className="kicker">
-              <i /> Frequently asked questions
+            <p className="label">About Nile AI Solutions</p>
+            <h2>
+              Built in Uganda.
+              <br />
+              Open to the world.
+            </h2>
+          </div>
+          <div>
+            <p>
+              We’re a Ugandan software company. We build and support our own
+              products alongside client projects, from retail systems for
+              shopkeepers to digital services for public institutions.
             </p>
-            <h2>Before we begin.</h2>
+            <p>
+              We start with a task you want to improve, agree on a scope and
+              give you a working preview to review before launch.
+            </p>
+            <Link href="/projects" className="go">
+              See our work <ArrowRight size={18} />
+            </Link>
           </div>
+        </div>
+      </section>
+      <section className="wrap section" id="insights">
+        <div className="heading">
           <div>
-            {faqs.map(([q, a]) => (
-              <details className="faq" key={q}>
-                <summary>
-                  {q}
-                  <Plus size={19} />
-                </summary>
-                <p>{a}</p>
-              </details>
-            ))}
+            <p className="label">Insights</p>
+            <h2>Before you invest.</h2>
           </div>
-        </section>
-        <section id="contact" className="contact-outer">
-          <div className="corp-wrap contact-grid">
-            <div>
-              <p className="kicker">
-                <i /> Contact
-              </p>
-              <h2>Tell us about your project.</h2>
-              <p>
-                Share what you need, who it’s for and when you’d like to launch.
-                We’ll help you define the scope and prepare a quotation.
-              </p>
-              <div className="contact-methods">
-                <a href={`mailto:${businessEmail}`}>
-                  <Mail size={18} />
-                  {businessEmail}
-                </a>
-                <a href={whatsapp}>
-                  <MessageCircle size={18} />
-                  +256 753 523 529
-                </a>
-                <span>
-                  <MapPin size={18} />
-                  Uganda
-                </span>
-              </div>
-            </div>
-            <EnquiryForm />
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+          <Link className="go" href="/insights">
+            All guides <ArrowRight size={18} />
+          </Link>
+        </div>
+        <Stories items={[articles[1], articles[2], articles[5]]} />
+      </section>
+      <section className="wrap section faq">
+        <div>
+          <p className="label">FAQs</p>
+          <h2>Project questions</h2>
+          <a className="go" href={consultationUrl}>
+            Book a free AI consultation <ArrowUpRight size={17} />
+          </a>
+        </div>
+        <div>
+          {faqs.map(([q, a]) => (
+            <details key={q}>
+              <summary>
+                {q}
+                <Plus size={20} />
+              </summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <Contact />
+    </main>
   );
 }

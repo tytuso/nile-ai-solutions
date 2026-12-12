@@ -1,154 +1,168 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { notFound } from "next/navigation";
-
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { offers } from "@/lib/corporate";
 import { getService, services } from "@/lib/services";
+import { businessEmail, whatsappNumber, academyUrl, site } from "@/lib/site";
+import { Contact } from "@/components/home/sections";
+import { WhatsApp } from "@/components/ui/whatsapp";
 
-type ServicePageProps = {
-  params: Promise<{
-    slug: string;
-  }>;
-};
-
+type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
-  return services.map((service) => ({
-    slug: service.slug,
-  }));
+  return services.map(({ slug }) => ({ slug }));
 }
-
-export async function generateMetadata({
-  params,
-}: ServicePageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const service = getService(slug);
-
-  if (!service) {
-    return {
-      title: "Service Not Found",
-    };
-  }
-
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const service = getService((await params).slug);
+  if (!service) return {};
   return {
     title: service.title,
-    alternates: { canonical: `/services/${service.slug}` },
-    openGraph: { title: service.title, description: service.shortDescription, url: `/services/${service.slug}` },
     description: service.shortDescription,
+    alternates: { canonical: "/services/" + service.slug },
+    openGraph: {
+      title: service.title,
+      description: service.shortDescription,
+      url: "/services/" + service.slug,
+    },
   };
 }
-
-export default async function ServicePage({ params }: ServicePageProps) {
+const briefs: Record<string, [string, string, string, string]> = {
+  "web-development": [
+    "Turn visits into enquiries.",
+    "A visitor should be able to find your services, check your work and reach you from a phone. We plan each page around those steps.",
+    "See the Ministry website project",
+    "/projects#clients",
+  ],
+  "custom-software": [
+    "Keep your team in sync.",
+    "When staff enter the same order in three places, errors are hard to trace. We map the process and build one place to record, approve and report on it.",
+    "Try an inventory example",
+    "/#products",
+  ],
+  "ai-software-systems": [
+    "Make your information easier to find.",
+    "Give staff or customers a way to ask questions about your services and documents. We agree on the sources the assistant can use and when a person should take over.",
+    "Explore NileFlow",
+    "/projects/nileflow",
+  ],
+  "ai-agents-automation": [
+    "Give every enquiry a next step.",
+    "Route a new request to the right person, collect missing details and schedule a follow-up. We agree on which actions need approval before connecting your tools.",
+    "Read the automation guide",
+    "/insights/business-automation-uganda",
+  ],
+  "ai-consulting-training": [
+    "Use AI with confidence.",
+    "Practise with tasks from your classroom or workplace. Learn how to check the answers, handle sensitive information and decide where human review matters.",
+    "Visit Nile AI Academy",
+    academyUrl,
+  ],
+  "digital-marketing": [
+    "Help customers find you.",
+    "Connect a campaign to a landing page and a clear enquiry route. We can plan the message, create the assets and help you track which channels bring in requests.",
+    "Explore Nile Graphics",
+    "/projects/nile-graphics",
+  ],
+};
+export default async function Service({ params }: Props) {
   const { slug } = await params;
-  const service = getService(slug);
-
-  if (!service) {
-    notFound();
-  }
-
-  const Icon = service.icon;
-
+  const service = getService(slug),
+    offer = offers.find((item) => item.path === slug);
+  if (!service || !offer) notFound();
+  const [heading, description, example, url] = briefs[slug];
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: offer.title,
+    description: offer.text,
+    url: site.url + "/services/" + slug,
+    provider: { "@id": site.url + "/#organization" },
+    areaServed: ["Uganda", "Worldwide"],
+    serviceType: service.title,
+  };
   return (
-    <main id="main-content" className="min-h-screen">
-      <Header />
-
-      <section className="relative overflow-hidden pb-20 pt-36 md:pb-28 md:pt-44">
-        <div className="pointer-events-none absolute right-[-100px] top-20 h-[420px] w-[420px] rounded-full bg-[var(--secondary)] opacity-10 blur-[130px]" />
-
-        <div className="container relative z-10">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--muted)] transition hover:text-[var(--foreground)]"
-          >
-            <ArrowLeft size={17} />
-            Back to services
-          </Link>
-
-          <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1fr_0.8fr]">
-            <div>
-              <div className="flex h-16 w-16 items-center justify-center rounded-[22px] bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] text-white shadow-lg">
-                <Icon size={30} />
-              </div>
-
-              <h1 className="mt-7 max-w-4xl text-4xl font-bold leading-[1.06] tracking-[-0.05em] md:text-6xl">
-                {service.title}
-              </h1>
-
-              <p className="mt-7 max-w-2xl text-base leading-8 text-[var(--muted)] md:text-lg">
-                {service.description}
-              </p>
-            </div>
-
-            <div className="glass rounded-[30px] p-7">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--primary)]">
-                What we can build
-              </p>
-
-              <div className="mt-6 space-y-4">
-                {service.capabilities.map((capability) => (
-                  <div
-                    key={capability}
-                    className="flex items-start gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4"
-                  >
-                    <CheckCircle2
-                      size={19}
-                      className="mt-0.5 shrink-0 text-[var(--primary)]"
-                    />
-
-                    <p className="text-sm font-semibold">{capability}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-[var(--border)] bg-[var(--surface-soft)] py-20 md:py-28">
-        <div className="container">
-          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[var(--primary)]">
-            Expected outcomes
-          </p>
-
-          <h2 className="mt-4 text-4xl font-bold tracking-[-0.04em]">
-            Technology that creates practical value.
-          </h2>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {service.outcomes.map((outcome, index) => (
-              <article
-                key={outcome}
-                className="rounded-[26px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
+    <main id="main-content">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <section className="wrap section">
+        <Link href="/services" className="go breadcrumb">
+          <ArrowLeft size={17} /> All services
+        </Link>
+        <div className="service-split">
+          <div className="page-intro">
+            <p className="label">{offer.title}</p>
+            <h1>{heading}</h1>
+            <p>{description}</p>
+            <div className="actions">
+              <Link className="btn ink" href="#quotation">
+                Request a quote <ArrowRight size={18} />
+              </Link>
+              <a
+                href={
+                  "https://wa.me/" +
+                  whatsappNumber +
+                  "?text=" +
+                  encodeURIComponent(
+                    "Hello Nile AI Solutions. I’d like to discuss " +
+                      offer.title.toLowerCase() +
+                      ".",
+                  )
+                }
+                className="go"
               >
-                <p className="text-sm font-bold text-[var(--primary)]">
-                  0{index + 1}
-                </p>
-
-                <h3 className="mt-4 text-lg font-bold leading-snug">
-                  {outcome}
-                </h3>
-              </article>
-            ))}
+                <WhatsApp /> WhatsApp us
+              </a>
+            </div>
           </div>
-
-          <div className="mt-14">
+          <aside className="price">
+            <p>Pricing</p>
+            <h2>{offer.price}</h2>
+            <p>{offer.text}</p>
+            {slug === "ai-software-systems" && (
+              <p>Implementation and ongoing support are quoted separately.</p>
+            )}
+            {slug === "ai-consulting-training" && (
+              <p>School and team sessions are quoted separately.</p>
+            )}
             <a
-              href={`https://wa.me/256753523529?text=${encodeURIComponent(
-                `Hello Nile AI Solutions. I would like to discuss ${service.title}.`,
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] px-7 py-4 font-semibold text-white shadow-lg"
+              className="go"
+              href={
+                "mailto:" +
+                businessEmail +
+                "?subject=" +
+                encodeURIComponent(offer.title)
+              }
             >
-              Discuss this service
-              <ArrowRight size={18} />
+              Ask about costs <ArrowUpRight size={16} />
             </a>
-          </div>
+          </aside>
         </div>
       </section>
-
-      <Footer />
+      <section className="wash">
+        <div className="wrap section service-split">
+          <div className="copy">
+            <p className="label">Project scope</p>
+            <h2>What’s possible</h2>
+            <p>{service.description}</p>
+            <Link className="go" href={url}>
+              {example} <ArrowUpRight size={17} />
+            </Link>
+          </div>
+          <ul className="checklist">
+            {service.capabilities.map((c) => (
+              <li key={c}>
+                <Check size={19} />
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <Contact initial={offer.title} />
     </main>
   );
 }

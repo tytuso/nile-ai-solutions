@@ -1,89 +1,157 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { ArrowUpRight, ArrowRight, Menu, X, ChevronDown } from "lucide-react";
+import { useRef, useState, useEffect } from "react";
 import { BrandMark } from "@/components/ui/brand-mark";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
-const navigation = [
-  ["Home", "/#home"],
-  ["Services", "/#services"],
-  ["Products", "/#products"],
-  ["Portfolio", "/projects"],
+type Item = { name: string; href: string };
+const links = [
+  ["Our work", "/projects"],
   ["Academy", "/#academy"],
   ["Insights", "/insights"],
   ["About", "/#about"],
   ["Contact", "/#contact"],
 ];
 
-export function Header() {
-  const [open, setOpen] = useState(false);
+export function Header({
+  services,
+  products,
+}: {
+  services: Item[];
+  products: Item[];
+}) {
+  const [open, setOpen] = useState("");
+  const [mobile, setMobile] = useState(false);
+  const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  function close() {
+    setOpen("");
+    setMobile(false);
+  }
+  useEffect(() => {
+    function outside(event: Event) {
+      if (!header.current?.contains(event.target as Node)) close();
+    }
+    const media = window.matchMedia("(max-width: 1050px)");
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    media.addEventListener("change", close);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      media.removeEventListener("change", close);
+    };
+  }, []);
   return (
     <header
-      className="corporate-header"
+      ref={header}
+      className="mast"
       onKeyDown={(e) => {
-        if (e.key === "Escape" && open) {
-          setOpen(false);
-          toggle.current?.focus();
+        if (e.key === "Escape") {
+          if (open) {
+            document.getElementById("trigger-" + open)?.focus();
+            setOpen("");
+          } else {
+            setMobile(false);
+            toggle.current?.focus();
+          }
         }
       }}
+      onClick={(e) => {
+        if ((e.target as Element).closest("a")) close();
+      }}
     >
-      <div className="corp-wrap corporate-nav">
+      <div className="wrap mast-inner">
         <Link
           href="/#home"
-          className="corp-brand"
+          className="wordmark"
           aria-label="Nile AI Solutions home"
-          onClick={() => setOpen(false)}
         >
-          <BrandMark className="corp-mark" />
+          <BrandMark className="mark" />
           <span>
             Nile AI<small>Solutions</small>
           </span>
         </Link>
-        <nav aria-label="Main navigation" className="corp-links">
-          {navigation.map(([name, href]) => (
-            <Link key={name} href={href}>
-              {name}
+        <button
+          ref={toggle}
+          type="button"
+          className="menu-toggle"
+          aria-expanded={mobile}
+          aria-controls="site-nav"
+          aria-label={mobile ? "Close menu" : "Open menu"}
+          onClick={() => {
+            setOpen("");
+            setMobile(!mobile);
+          }}
+        >
+          {mobile ? <X /> : <Menu />}
+        </button>
+        <nav
+          id="site-nav"
+          aria-label="Main"
+          className={mobile ? "expanded" : ""}
+        >
+          {Object.entries({ Services: services, Products: products }).map(
+            ([label, items]) => (
+              <div
+                key={label}
+                className="drop"
+                onBlur={(e) => {
+                  if (
+                    !e.currentTarget.contains(e.relatedTarget) &&
+                    open === label
+                  )
+                    setOpen("");
+                }}
+              >
+                <button
+                  type="button"
+                  id={"trigger-" + label}
+                  aria-controls={"list-" + label}
+                  aria-expanded={open === label}
+                  onClick={() => setOpen(open === label ? "" : label)}
+                >
+                  {label}
+                  <ChevronDown size={14} />
+                </button>
+                <div
+                  className="drop-panel"
+                  id={"list-" + label}
+                  hidden={open !== label}
+                >
+                  {items.map((it) => (
+                    <Link key={it.href} href={it.href}>
+                      {it.name}
+                      <ArrowUpRight size={15} />
+                    </Link>
+                  ))}
+                  <Link
+                    href={
+                      label === "Services" ? "/services" : "/projects#products"
+                    }
+                  >
+                    All {label.toLowerCase()}
+                    <ArrowRight size={17} />
+                  </Link>
+                </div>
+              </div>
+            ),
+          )}
+          {links.map(([label, href]) => (
+            <Link key={href} href={href}>
+              {label}
             </Link>
           ))}
         </nav>
-        <div className="corp-controls">
+        <div className="mast-end">
           <ThemeToggle />
-          <Link
-            href="/#quotation"
-            className="corp-button primary header-quote"
-            onClick={() => setOpen(false)}
-          >
-            Get a quotation <ArrowUpRight size={15} />
+          <Link href="/#quotation" className="btn ink">
+            Get a quote <ArrowUpRight size={18} />
           </Link>
-          <button
-            ref={toggle}
-            className="corp-menu-toggle"
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-navigation"
-            onClick={() => setOpen(!open)}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
         </div>
       </div>
-      <nav
-        id="mobile-navigation"
-        aria-label="Mobile navigation"
-        className="corp-mobile"
-        hidden={!open}
-      >
-        {navigation.map(([name, href]) => (
-          <Link key={name} href={href} onClick={() => setOpen(false)}>
-            {name}
-            <ArrowUpRight size={15} />
-          </Link>
-        ))}
-      </nav>
     </header>
   );
 }

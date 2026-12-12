@@ -2,9 +2,9 @@ export const site = {
   name: "Nile AI Solutions",
   alternateNames: ["Nile AI", "Nile SI Solutions"],
   url: "https://nileai.solutions",
-  title: "Nile AI Solutions | AI Software & Automation in Uganda",
+  title: "Nile AI Solutions | Websites, Software & AI in Uganda",
   description:
-    "Nile AI Solutions builds AI software, agents, automation, websites and business systems for organisations in Uganda and across Africa.",
+    "Based in Uganda, Nile AI Solutions builds websites, custom apps and AI tools for businesses and public institutions in Africa and worldwide. Get a project quote.",
 } as const;
 
 export const businessEmail = "hello@nileai.solutions";

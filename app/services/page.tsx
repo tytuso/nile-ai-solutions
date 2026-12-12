@@ -1,89 +1,38 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
-import { services } from "@/lib/services";
-import { contactUrl } from "@/lib/projects";
+import { ServicesList, Contact } from "@/components/home/sections";
+import { consultationUrl } from "@/lib/site";
+
 export const metadata: Metadata = {
-  title: "Website, Web App & AI Development Services",
+  title: "Website, App & AI Services and Pricing",
   description:
-    "Premium website design, custom business systems, web apps, AI automation and consulting from Nile AI Solutions in Uganda. Discuss a solution built around your business.",
+    "Compare Nile AI Solutions services, from websites starting at UGX 230,000 to custom software, AI assistants, automation and training. Request a scoped quotation.",
   alternates: { canonical: "/services" },
   openGraph: {
-    title: "Digital services | Nile AI Solutions",
-    description:
-      "Premium websites, custom software and practical AI systems built around your business.",
+    title: "Services and pricing | Nile AI Solutions",
     url: "/services",
+    description:
+      "Compare website, application, AI and training options for your organisation.",
   },
 };
-export default function ServicesPage() {
+export default function Services() {
   return (
-    <>
-      <Header />
-      <main id="main-content">
-        <section className="projects-hero">
-          <div className="container">
-            <p className="eyebrow">STRATEGY. DESIGN. DEVELOPMENT.</p>
-            <h1>
-              Built around your business.
-              <br />
-              <span className="quiet">Ready for your next chapter.</span>
-            </h1>
-            <p>
-              From a first website to a custom operational system, we connect
-              thoughtful design with practical engineering. Start with the
-              problem. We’ll help shape the solution.
-            </p>
-          </div>
-        </section>
-        <section className="agency-section container">
-          <div className="offering-grid">
-            {services.map((s, i) => (
-              <Link
-                className="offering"
-                href={`/services/${s.slug}`}
-                key={s.slug}
-              >
-                <div className="offering-top">
-                  <s.icon size={28} strokeWidth={1.5} />
-                  <span>0{i + 1}</span>
-                </div>
-                <h2 style={{ fontSize: 27, marginTop: 27 }}>{s.title}</h2>
-                <p>{s.shortDescription}</p>
-                <div className="offering-bottom">
-                  <span>{s.capabilities.slice(0, 2).join(" / ")}</span>
-                  <ArrowUpRight size={21} />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-        <section className="project-cta container">
-          <div>
-            <p className="eyebrow">A CLEAR STARTING POINT</p>
-            <h2>
-              Tell us what needs
-              <br />
-              to work better.
-            </h2>
-            <p>
-              Share your idea, existing website or current workflow. We’ll
-              discuss a practical scope, deliverables and the right next step.
-            </p>
-          </div>
-          <a
-            href={contactUrl}
-            className="button button-aqua"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Discuss your requirements
-            <ArrowUpRight size={18} />
-          </a>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <main id="main-content">
+      <section className="wrap section">
+        <div className="page-intro">
+          <p className="label">What we do</p>
+          <h1>Services &amp; pricing.</h1>
+          <p>
+            Compare starting prices in Ugandan shillings. For an international
+            quote, include your preferred currency and location.
+          </p>
+        </div>
+        <ServicesList />
+        <a className="go consult" href={consultationUrl}>
+          Book a free 20-minute AI consultation <ArrowUpRight size={17} />
+        </a>
+      </section>
+      <Contact />
+    </main>
   );
 }

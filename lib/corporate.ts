@@ -17,7 +17,7 @@ export const offers = [
   },
   {
     title: "Application development",
-    text: "Give your team a web or mobile-friendly application built around the way they work. Integrations are quoted separately.",
+    text: "Replace scattered spreadsheets with a web app for bookings, reporting or stock control. Integrations are quoted separately.",
     price: "From UGX 800,000",
     path: "custom-software",
     icon: AppWindow,
@@ -26,7 +26,7 @@ export const offers = [
     title: "AI integration & consultancy",
     text: "Find where AI can help, from a website assistant to searching your organisation’s documents.",
     price: "Free 20-minute consultation",
-    path: "ai-consulting-training",
+    path: "ai-software-systems",
     icon: MessagesSquare,
   },
   {

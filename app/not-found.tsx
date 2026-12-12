@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { ArrowLeft, Home, SearchX } from "lucide-react";
 
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen">
-      <Header />
+    <main id="main-content" className="min-h-screen">
+
 
       <section className="relative flex min-h-[78vh] items-center overflow-hidden pb-20 pt-36 md:pt-44">
         <div className="pointer-events-none absolute left-[-130px] top-20 h-[400px] w-[400px] rounded-full bg-[var(--primary)] opacity-10 blur-[130px]" />
@@ -54,7 +52,7 @@ export default function NotFound() {
         </div>
       </section>
 
-      <Footer />
+
     </main>
   );
 }

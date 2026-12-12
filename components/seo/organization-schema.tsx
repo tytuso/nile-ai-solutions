@@ -22,6 +22,7 @@ export function OrganizationSchema() {
         "@type": "Place",
         name: "Africa",
       },
+      "Worldwide",
     ],
     knowsAbout: [
       "Artificial intelligence",
@@ -39,7 +40,7 @@ export function OrganizationSchema() {
       telephone: "+256753523529",
       email: "hello@nileai.solutions",
       contactType: "customer service",
-      areaServed: ["UG", "Africa"],
+      areaServed: ["UG", "Africa", "Worldwide"],
       availableLanguage: ["English"],
     },
   };

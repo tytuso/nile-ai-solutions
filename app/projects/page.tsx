@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
-import { ProjectCard } from "@/components/projects/project-card";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { Ministry } from "@/components/home/sections";
 import { projects } from "@/lib/projects";
+import { Workshop } from "@/components/home/workshop";
 export const metadata: Metadata = {
-  title: "Our Projects | Websites, Business Software & AI Products",
+  title: "Portfolio | Client Projects, Software and AI Products",
   description:
-    "Explore completed Nile AI Solutions projects: Nile Graphics, NileStock, ApplyPilot, BizDocs AI, NileSchools, Zabuni AI and Nile Rush. See features and visit each live product.",
+    "Explore the Ministry of Local Government website project, all nine Nile AI products and interactive examples for inventory and customer service.",
   alternates: { canonical: "/projects" },
   openGraph: {
-    title: "Ideas made real | Nile AI projects",
+    title: "Our work | Nile AI Solutions",
     description:
-      "Explore our completed business systems, AI tools and browser experiences.",
+      "Explore client work, our own software and interactive demonstrations.",
     url: "/projects",
   },
 };
@@ -29,90 +29,88 @@ export default function ProjectsPage() {
         "@type": "ListItem",
         position: i + 1,
         name: p.name,
-        url: `https://nileai.solutions/projects/${p.slug}`,
+        url: "https://nileai.solutions/projects/" + p.slug,
       })),
     },
   };
   return (
-    <>
-      <Header />
-      <main id="main-content">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
-          }}
-        />
-        <div className="corp-portfolio">
-          <div className="corp-wrap corp-section">
-            <p className="kicker">
-              <i /> Portfolio
-            </p>
-            <h1>Our work</h1>
-            <nav className="portfolio-tabs" aria-label="Portfolio categories">
-              <a href="#clients">Client projects</a>
-              <a href="#products">Internal products</a>
-              <a href="#demonstrations">Demonstrations</a>
-            </nav>
-            <section id="clients" className="portfolio-case">
-              <Image
-                src="/showcase/ministry-workshop.webp"
-                alt="Ministry workshop for district leaders in Gulu"
-                width={900}
-                height={600}
-              />
-              <div>
-                <p className="kicker">
-                  <i /> Client projects
-                </p>
-                <h2>Ministry of Local Government</h2>
-                <p>
-                  Website modernization and integration of the NileFlow Go
-                  public information assistant for Uganda’s Ministry of Local
-                  Government.
-                </p>
-                <a
-                  className="inline-action"
-                  href="https://molg.go.ug/talk-to-us/"
-                >
-                  Visit the Ministry assistant <ArrowUpRight size={15} />
-                </a>
-              </div>
-            </section>
-            <section id="products" className="portfolio-products">
-              <h2>Internal products</h2>
-              <div className="project-grid">
-                {projects.map((p, i) => (
-                  <ProjectCard key={p.slug} project={p} index={i} />
-                ))}
-              </div>
-            </section>
-            <section id="demonstrations" className="portfolio-case">
-              <Image
-                src="/showcase/workspace.webp"
-                alt="Public NileStock demo workspace showing retail inventory and sales tools"
-                width={1280}
-                height={830}
-              />
-              <div>
-                <p className="kicker">
-                  <i /> Demonstrations
-                </p>
-                <h2>NileStock demo workspace</h2>
-                <p>
-                  Open NileStock and select “Preview workspace” to explore the
-                  point of sale, inventory and reporting tools with
-                  demonstration data.
-                </p>
-                <a className="inline-action" href="https://nilestock.shop/">
-                  Open NileStock <ArrowUpRight size={15} />
-                </a>
-              </div>
-            </section>
+    <main id="main-content">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <div className="wash">
+        <div className="wrap work-nav">
+          <div className="page-intro">
+            <p className="label">Portfolio</p>
+            <h1>Our work.</h1>
           </div>
+          <nav aria-label="Portfolio sections">
+            <a href="#clients">Client work</a>
+            <a href="#products">Our products</a>
+            <a href="#demonstrations">Demos</a>
+          </nav>
         </div>
-      </main>
-      <Footer />
-    </>
+      </div>
+      <Ministry />
+      <section className="wrap catalogue section" id="products">
+        <div className="heading">
+          <div>
+            <p className="label">Built by Nile AI Solutions</p>
+            <h2>Our products.</h2>
+          </div>
+          <Link href="/#quotation" className="go">
+            Request a demo <ArrowRight size={17} />
+          </Link>
+        </div>
+        {projects.map((p) => (
+          <div key={p.slug} className="product-row">
+            <Link href={"/projects/" + p.slug}>
+              <Image src={p.logo} alt="" width={44} height={44} unoptimized />
+              <span>
+                {p.name}
+                <small>{p.category}</small>
+              </span>
+            </Link>
+            <p>{p.description}</p>
+            <div>
+              <Link className="go" href={"/projects/" + p.slug}>
+                Details <ArrowRight size={16} />
+              </Link>
+              <a className="go" href={p.url} aria-label={"Open " + p.name}>
+                Open <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </div>
+        ))}
+      </section>
+      <div id="demonstrations">
+        <Workshop id="examples" />
+      </div>
+      <section className="wrap section split academy">
+        <div className="copy">
+          <p className="label">Retail software</p>
+          <h2>Explore the full workspace.</h2>
+          <p>
+            Open NileStock and select “Preview workspace” to explore point of
+            sale, inventory and reports with demonstration data.
+          </p>
+          <a className="btn ink" href="https://nilestock.shop/">
+            Open NileStock <ArrowUpRight size={17} />
+          </a>
+        </div>
+        <div className="screen">
+          <Image
+            src="/showcase/workspace.webp"
+            alt="NileStock demonstration workspace"
+            width={1280}
+            height={830}
+            sizes="(max-width:800px) 92vw, 48vw"
+          />
+        </div>
+      </section>
+    </main>
   );
 }

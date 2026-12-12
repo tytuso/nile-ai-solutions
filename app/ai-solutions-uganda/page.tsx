@@ -16,8 +16,6 @@ import {
   Workflow,
 } from "lucide-react";
 
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
 
 export const metadata: Metadata = {
   title: "AI Solutions Uganda | AI Software & Automation Company",
@@ -232,8 +230,8 @@ export default function AiSolutionsUgandaPage() {
   };
 
   return (
-    <main id="main-content" className="min-h-screen">
-      <Header />
+    <main id="main-content" className="regional min-h-screen">
+
 
       <script
         type="application/ld+json"
@@ -548,7 +546,7 @@ export default function AiSolutionsUgandaPage() {
         </div>
       </section>
 
-      <Footer />
+
     </main>
   );
 }

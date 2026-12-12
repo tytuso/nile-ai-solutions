@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, Mail } from "lucide-react";
 
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
 
 type LegalSection = {
   title: string;
@@ -24,8 +22,8 @@ export function LegalPage({
   sections,
 }: LegalPageProps) {
   return (
-    <main className="min-h-screen">
-      <Header />
+    <main id="main-content" className="min-h-screen">
+
 
       <section className="relative overflow-hidden pb-20 pt-24 md:pb-28 md:pt-32">
         <div className="pointer-events-none absolute left-[-140px] top-20 h-[400px] w-[400px] rounded-full bg-[var(--primary)] opacity-[0.08] blur-[130px]" />
@@ -104,7 +102,7 @@ export function LegalPage({
         </div>
       </section>
 
-      <Footer />
+
     </main>
   );
 }

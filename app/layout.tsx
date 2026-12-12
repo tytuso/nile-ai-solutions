@@ -1,9 +1,9 @@
+import { offers } from "@/lib/corporate";
+import { getProject } from "@/lib/projects";
 import type { Metadata } from "next";
-import {
-  Geist,
-  Geist_Mono,
-} from "next/font/google";
-
+import "@fontsource-variable/dm-sans";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { OrganizationSchema } from "@/components/seo/organization-schema";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
@@ -12,33 +12,17 @@ import { site } from "@/lib/site";
 import "./globals.css";
 import "./corporate.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    "https://nileai.solutions",
-  ),
+  metadataBase: new URL("https://nileai.solutions"),
 
   title: {
-    default:
-      site.title,
-    template:
-      "%s | Nile AI Solutions",
+    default: site.title,
+    template: "%s | Nile AI Solutions",
   },
 
-  description:
-    site.description,
+  description: site.description,
 
-  applicationName:
-    "Nile AI Solutions",
+  applicationName: "Nile AI Solutions",
 
   keywords: [
     "Nile AI Solutions",
@@ -74,11 +58,9 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Nile AI Solutions",
 
-    title:
-      site.title,
+    title: site.title,
 
-    description:
-      site.description,
+    description: site.description,
 
     images: [
       {
@@ -93,15 +75,11 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title:
-      site.title,
+    title: site.title,
 
-    description:
-      site.description,
+    description: site.description,
 
-    images: [
-      "/opengraph-image",
-    ],
+    images: ["/opengraph-image"],
   },
 
   robots: {
@@ -111,8 +89,7 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      "max-image-preview":
-        "large",
+      "max-image-preview": "large",
       "max-snippet": -1,
       "max-video-preview": -1,
     },
@@ -127,18 +104,32 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-    >
-      <body
-        className={`${geistSans.variable} ${geistMono.variable}`}
-      >
-        <a href="#main-content" className="skip-link">Skip to content</a>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <OrganizationSchema />
 
         <ThemeProvider>
+          <Header
+            services={offers.map((o) => ({
+              name: o.title,
+              href: "/services/" + o.path,
+            }))}
+            products={[
+              "nilestock",
+              "nileflow",
+              "gulako",
+              "applypilot",
+              "zabuni-ai",
+            ].map((slug) => ({
+              name: getProject(slug)!.name,
+              href: "/projects/" + slug,
+            }))}
+          />
           {children}
+          <Footer />
           <ScrollToTop />
         </ThemeProvider>
 

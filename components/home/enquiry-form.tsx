@@ -1,101 +1,186 @@
 "use client";
-
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail, Copy, Check } from "lucide-react";
 import { businessEmail, whatsappNumber } from "@/lib/site";
+import { WhatsApp } from "@/components/ui/whatsapp";
 
-export function EnquiryForm() {
-  const [draft, setDraft] = useState<{ href: string; channel: string } | null>(
-    null,
-  );
-  function prepare(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get("name")).trim();
-    const body = String(data.get("details")).trim();
-    if (!name || !body) {
-      const field = event.currentTarget.elements.namedItem(
-        name ? "details" : "name",
-      ) as HTMLInputElement | HTMLTextAreaElement;
-      field.setCustomValidity("Please add a few words here.");
-      field.reportValidity();
-      return;
+export function EnquiryForm({
+  services,
+  initial = "",
+}: {
+  services: string[];
+  initial?: string;
+}) {
+  const [message, setMessage] = useState("");
+  const [subject, setSubject] = useState("");
+  const [copied, copy] = useState(false);
+  function prepare(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const field = (name: string) => String(data.get(name) || "").trim();
+    for (const key of ["name", "details"]) {
+      if (!field(key)) {
+        const el = e.currentTarget.elements.namedItem(key) as
+          HTMLInputElement | HTMLTextAreaElement;
+        el.setCustomValidity("Please add a few words here.");
+        el.reportValidity();
+        return;
+      }
     }
-    const topic = String(data.get("topic"));
-    const message = `Hello Nile AI Solutions,\n\n${topic}\n\n${body}\n\n${name}`;
-    const channel = String(data.get("channel"));
-    const href =
-      channel === "WhatsApp"
-        ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
-        : `mailto:${businessEmail}?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(message)}`;
-    setDraft({ href, channel });
+    const title = field("goal") + " — " + field("service");
+    setSubject(title);
+    setMessage(
+      [
+        "Hello Nile AI Solutions,",
+        title,
+        field("details"),
+        field("budget") && "Budget: " + field("budget"),
+        field("timing") && "Timing: " + field("timing"),
+        field("name"),
+      ]
+        .filter(Boolean)
+        .join("\n\n"),
+    );
   }
   return (
     <form
-      className="corp-form"
       id="quotation"
+      className="brief"
       onSubmit={prepare}
-      onChange={(event) => {
-        setDraft(null);
-        const field: EventTarget = event.target;
-        if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
-          field.setCustomValidity("");
-        }
+      onChange={(e) => {
+        const el = e.target;
+        if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)
+          el.setCustomValidity("");
+        setMessage("");
+        copy(false);
       }}
     >
-      <h3>Project enquiry</h3>
-      <div className="form-pair">
+      <div className="pair">
         <label>
           Your name
-          <input name="name" required maxLength={100} autoComplete="name" />
+          <input
+            name="name"
+            required
+            autoComplete="name"
+            placeholder="Full name"
+            maxLength={90}
+          />
         </label>
         <label>
-          How can we help?
-          <select name="topic">
-            <option>Quotation request</option>
-            <option>Consultation request</option>
-            <option>General enquiry</option>
+          I’d like
+          <select name="goal">
+            <option>A quotation</option>
+            <option>A free AI consultation</option>
+            <option>A product demonstration</option>
+            <option>General information</option>
           </select>
         </label>
       </div>
       <label>
+        What do you need?
+        <select
+          name="service"
+          defaultValue={initial || "Help choosing a service"}
+        >
+          {services.map((name) => (
+            <option key={name}>{name}</option>
+          ))}
+          <option>Product enquiry</option>
+          <option>Help choosing a service</option>
+        </select>
+      </label>
+      <label>
         Project details
         <textarea
           name="details"
-          required
-          maxLength={1400}
+          maxLength={1200}
           rows={3}
-          placeholder="What would you like to build or improve?"
+          required
+          placeholder="What would you like to build or improve, and who is it for?"
         />
       </label>
-      <label>
-        Send via
-        <select name="channel">
-          <option>WhatsApp</option>
-          <option>Email</option>
-        </select>
-      </label>
-      <button className="corp-button primary" type="submit">
-        Prepare enquiry <ArrowUpRight size={16} />
-      </button>
+      <div className="pair">
+        <label>
+          Budget (optional)
+          <input
+            name="budget"
+            placeholder="Amount and currency"
+            maxLength={60}
+          />
+        </label>
+        <label>
+          Timing (optional)
+          <input
+            name="timing"
+            placeholder="Target launch date"
+            maxLength={80}
+          />
+        </label>
+      </div>
+      {!message && (
+        <>
+          <button type="submit" className="btn ink">
+            Review enquiry <ArrowUpRight size={18} />
+          </button>
+          <p>Choose WhatsApp or email after reviewing your message.</p>
+        </>
+      )}
       <div aria-live="polite">
-        {draft ? (
-          <p>
-            Your draft is ready.{" "}
-            <a
-              className="form-send"
-              href={draft.href}
-              target={draft.channel === "WhatsApp" ? "_blank" : undefined}
-              rel="noopener noreferrer"
-            >
-              Open {draft.channel} to send <ArrowUpRight size={13} />
-            </a>
-          </p>
-        ) : (
-          <p>
-            You can review your message in WhatsApp or your email app before
-            sending.
-          </p>
+        {message && (
+          <div className="draft">
+            <strong>Your message</strong>
+            <p>{message}</p>
+            <div className="actions">
+              <a
+                className="btn ink"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={
+                  "https://wa.me/" +
+                  whatsappNumber +
+                  "?text=" +
+                  encodeURIComponent(message)
+                }
+              >
+                <WhatsApp /> Open WhatsApp
+              </a>
+              <a
+                className="btn line"
+                href={
+                  "mailto:" +
+                  businessEmail +
+                  "?subject=" +
+                  encodeURIComponent(subject) +
+                  "&body=" +
+                  encodeURIComponent(message)
+                }
+              >
+                <Mail size={18} /> Open email
+              </a>
+              <button
+                type="button"
+                className="go"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(message);
+                    copy(true);
+                  } catch {
+                    copy(false);
+                    const content = document.querySelector(".draft p");
+                    if (content)
+                      window.getSelection()?.selectAllChildren(content);
+                  }
+                }}
+              >
+                {copied ? <Check size={16} /> : <Copy size={16} />}
+                {copied ? "Copied" : "Copy"}
+              </button>
+            </div>
+            <p>
+              Send from your chosen app. You can edit the fields above to change
+              this draft.
+            </p>
+          </div>
         )}
       </div>
     </form>
