@@ -66,8 +66,8 @@ export default function Home() {
               <em>your business.</em>
             </h1>
             <p className="lead">
-              We build AI assistants, websites and custom apps that answer
-              enquiries, qualify leads and automate everyday work.
+              We build AI assistants, websites and apps that answer enquiries,
+              qualify leads and handle routine tasks.
             </p>
             <div className="actions">
               <Link className="btn mint" href="#quotation">

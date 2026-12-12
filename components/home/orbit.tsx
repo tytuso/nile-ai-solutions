@@ -1,99 +1,240 @@
 "use client";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { point } from "./field";
+import { Pause, Play, Rotate3D } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { createField } from "./field";
 
-// Move glints along the same projected paths as the pre-rendered filaments.
-// The full field stays visible when motion is disabled or JS is unavailable.
-function draw(context: CanvasRenderingContext2D, time: number) {
-  context.clearRect(0, 0, 900, 780);
-  context.globalCompositeOperation = "lighter";
-  for (let i = 0; i < 34; i++) {
-    const v = Math.sin(i * 8.1) * 0.44,
-      lift = 7 + ((i * 23) % 37);
-    const phase = i * 2.4 + time * (0.19 + (i % 7) * 0.055);
-    const [x, y, z] = point(phase, v, lift);
-    const depth = (z + 390) / 780;
-    context.strokeStyle = y > 420 ? "#60b4ff" : "#7bffe9";
-    context.lineWidth = 1.15;
-    context.globalAlpha = 0.68 * depth;
-    context.beginPath();
-    for (let k = 0; k <= 15; k++) {
-      const [px, py] = point(phase - 0.0038 * k, v, lift);
-      context.lineTo(px, py);
-    }
-    context.stroke();
-    context.globalAlpha = depth;
-    const glow = context.createRadialGradient(x, y, 0, x, y, 14);
-    glow.addColorStop(0, "#f0ffff");
-    glow.addColorStop(0.16, "#86fef7");
-    glow.addColorStop(0.32, "#19e9f990");
-    glow.addColorStop(1, "#02b7ff00");
-    context.fillStyle = glow;
-    context.fillRect(x - 14, y - 14, 28, 28);
+const tau = Math.PI * 2;
+const clamp = (value: number, limit: number) =>
+  Math.max(-limit, Math.min(limit, value));
+
+// Own the frame loop outside React. Only manual rotation changes the slider
+// value so screen readers don't announce every frame of the ambient turn.
+function mount(canvas: HTMLCanvasElement, button: HTMLButtonElement) {
+  const prefersStill = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const dialog = canvas.closest(".orb-stage")?.querySelector("dialog");
+  let surface: ReturnType<typeof createField> = null;
+  let visible = false,
+    playing = !prefersStill.matches;
+  let yaw = 0,
+    pitch = 0,
+    seconds = 0,
+    speed = 0;
+  let frame = 0,
+    last = 0;
+  let drag: { id: number; x: number; y: number; time: number } | null = null;
+
+  function draw() {
+    surface?.draw(yaw, pitch, seconds);
   }
-}
-
-export function Orbit() {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const time = useRef(0);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    const canvas = ref.current;
-    const context = canvas?.getContext("2d");
-    if (!context || !canvas || paused) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0,
-      last = 0,
-      visible = false;
-    function tick(now: number) {
-      if (now - last >= 1000 / 30 - 1) {
-        time.current += Math.min(now - last, 66) / 1000;
-        draw(context!, time.current);
-        last = now;
-      }
+  function manual() {
+    const degrees = Math.round(((((yaw / tau) % 1) + 1) % 1) * 360);
+    canvas.setAttribute("aria-valuenow", String(degrees));
+    canvas.setAttribute("aria-valuetext", degrees + " degrees");
+    draw();
+  }
+  function tick(now: number) {
+    if (now - last >= 1000 / 30 - 1) {
+      const dt = Math.min(0.06, (now - last) / 1000);
+      last = now;
+      seconds += dt;
+      yaw = (yaw + (0.115 + speed) * dt) % tau;
+      speed *= Math.exp(-4 * dt);
+      draw();
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (
+      surface &&
+      playing &&
+      !drag &&
+      visible &&
+      !document.hidden &&
+      !dialog?.open
+    ) {
+      last = performance.now();
       frame = requestAnimationFrame(tick);
     }
-    function sync() {
-      cancelAnimationFrame(frame);
-      if (!reduced.matches && visible && !document.hidden) {
-        last = performance.now();
-        frame = requestAnimationFrame(tick);
-      }
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    });
-    observer.observe(canvas);
-    reduced.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      observer.disconnect();
-      reduced.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", sync);
-      cancelAnimationFrame(frame);
+  }
+  function setMotion(active: boolean) {
+    playing = active;
+    speed = 0;
+    button.dataset.playing = String(playing);
+    button.setAttribute(
+      "aria-label",
+      playing ? "Pause animation" : "Play animation",
+    );
+    if (!playing) manual();
+    sync();
+  }
+  function toggle() {
+    setMotion(!playing);
+  }
+  function preference() {
+    setMotion(!prefersStill.matches);
+  }
+  function size() {
+    surface?.resize();
+    draw();
+  }
+  function start() {
+    surface = createField(canvas);
+    if (!surface) return;
+    size();
+    canvas.dataset.ready = "true";
+    canvas.tabIndex = 0;
+    canvas.removeAttribute("aria-hidden");
+    setMotion(playing);
+  }
+  function lost(event: Event) {
+    event.preventDefault();
+    surface = null;
+    delete canvas.dataset.ready;
+    canvas.tabIndex = -1;
+    canvas.setAttribute("aria-hidden", "true");
+    drag = null;
+    sync();
+  }
+  function down(event: PointerEvent) {
+    if (event.button !== 0 || !event.isPrimary || !surface) return;
+    canvas.setPointerCapture(event.pointerId);
+    drag = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      time: event.timeStamp,
     };
-  }, [paused]);
+    speed = 0;
+    sync();
+  }
+  function move(event: PointerEvent) {
+    if (!drag || drag.id !== event.pointerId) return;
+    const scale = 4 / canvas.clientWidth;
+    const dx = (event.clientX - drag.x) * scale;
+    yaw = (yaw + dx) % tau;
+    pitch = clamp(pitch + (event.clientY - drag.y) * scale, 1.28);
+    speed = clamp((dx * 1000) / Math.max(10, event.timeStamp - drag.time), 3);
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    drag.time = event.timeStamp;
+    manual();
+  }
+  function up(event: PointerEvent) {
+    if (!drag || drag.id !== event.pointerId) return;
+    if (
+      event.type !== "pointerup" ||
+      event.timeStamp - drag.time > 80 ||
+      !playing
+    )
+      speed = 0;
+    drag = null;
+    sync();
+  }
+  function rotate(event: KeyboardEvent) {
+    const step = tau / 24;
+    switch (event.key) {
+      case "ArrowLeft":
+      case "ArrowDown":
+        yaw -= step;
+        break;
+      case "ArrowRight":
+      case "ArrowUp":
+        yaw += step;
+        break;
+      case "Home":
+        yaw = pitch = seconds = 0;
+        break;
+      case "End":
+        yaw = tau - step;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    setMotion(false);
+  }
+
+  const controller = new AbortController();
+  const options = { signal: controller.signal };
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !surface && !canvas.dataset.attempted) {
+      canvas.dataset.attempted = "true";
+      start();
+    }
+    sync();
+  });
+  const resize = new ResizeObserver(size);
+  const overlay = new MutationObserver(sync);
+  if (dialog)
+    overlay.observe(dialog, { attributes: true, attributeFilter: ["open"] });
+  observer.observe(canvas);
+  resize.observe(canvas);
+  prefersStill.addEventListener("change", preference, options);
+  document.addEventListener("visibilitychange", sync, options);
+  button.addEventListener("click", toggle, options);
+  canvas.addEventListener("webglcontextlost", lost, options);
+  canvas.addEventListener("webglcontextrestored", start, options);
+  canvas.addEventListener("pointerdown", down, options);
+  canvas.addEventListener("pointermove", move, options);
+  canvas.addEventListener("pointerup", up, options);
+  canvas.addEventListener("pointercancel", up, options);
+  canvas.addEventListener("lostpointercapture", up, options);
+  canvas.addEventListener("keydown", rotate, options);
+  return () => {
+    observer.disconnect();
+    overlay.disconnect();
+    resize.disconnect();
+    controller.abort();
+    cancelAnimationFrame(frame);
+    surface?.dispose();
+    delete canvas.dataset.attempted;
+    delete canvas.dataset.ready;
+  };
+}
+export function Orbit() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (canvas.current && button.current)
+      return mount(canvas.current, button.current);
+  }, []);
   return (
     <div className="orb">
       <Image
         src="/showcase/orbit.webp"
         alt=""
-        width={1260}
-        height={1092}
+        width={1350}
+        height={1170}
         unoptimized
         preload
       />
-      <canvas aria-hidden="true" ref={ref} width={900} height={780} />
+      <canvas
+        ref={canvas}
+        width={900}
+        height={780}
+        tabIndex={-1}
+        role="slider"
+        aria-hidden="true"
+        aria-label="Rotate 3D globe"
+        aria-valuemin={0}
+        aria-valuemax={360}
+        aria-valuenow={0}
+      />
+      <div className="orbit-hint" aria-hidden="true">
+        <Rotate3D size={20} />
+        <span>Drag to rotate</span>
+      </div>
       <button
         type="button"
         className="motion-control"
-        aria-label={paused ? "Play animation" : "Pause animation"}
-        onClick={() => setPaused(!paused)}
+        ref={button}
+        aria-label="Play animation"
       >
-        {paused ? <Play size={15} /> : <Pause size={15} />}
+        <Play size={15} fill="currentColor" />
+        <Pause size={15} fill="currentColor" />
       </button>
     </div>
   );
