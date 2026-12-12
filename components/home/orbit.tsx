@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Pause, Play, Rotate3D } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { createField } from "./field";
+import { Reel } from "./reel";
 
 const tau = Math.PI * 2;
 const clamp = (value: number, limit: number) =>
@@ -236,6 +237,7 @@ export function Orbit() {
         <Play size={15} fill="currentColor" />
         <Pause size={15} fill="currentColor" />
       </button>
+      <Reel />
     </div>
   );
 }

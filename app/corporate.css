@@ -38,8 +38,6 @@ body:has(.river) .mast :focus-visible {
 }
 
 .orb-stage {
-  --bar-bottom: clamp(26px, 3.25vw, 58px);
-
   position: absolute;
   inset: 0 -4% 0 auto;
   width: 56%;
@@ -50,9 +48,12 @@ body:has(.river) .mast :focus-visible {
 .orb {
   width: 100%;
   aspect-ratio: 900/780;
+  --controls-y: calc(88% + 43px);
+  top: -12px;
   position: relative;
   max-width: 852px;
   user-select: none;
+  container-type: inline-size;
 }
 /* The halo and reflected pool stay behind the glass even without WebGL. */
 .orb::before,
@@ -77,7 +78,7 @@ body:has(.river) .mast :focus-visible {
     transparent 100%
   );
 }
-.orb img,
+.orb > img,
 .orb canvas {
   position: absolute;
   inset: 0;
@@ -96,7 +97,7 @@ body:has(.river) .mast :focus-visible {
 .orb canvas:active {
   cursor: grabbing;
 }
-.orb:has(canvas[data-ready]) img {
+.orb:has(canvas[data-ready]) > img {
   opacity: 0;
 }
 .orb:has(canvas:focus-visible)::before {
@@ -109,7 +110,7 @@ body:has(.river) .mast :focus-visible {
 .orbit-hint {
   display: none;
   position: absolute;
-  top: 90%;
+  top: var(--controls-y);
   translate: 0 -50%;
   align-items: center;
   justify-content: center;
@@ -142,6 +143,16 @@ body:has(.river) .mast :focus-visible {
 .motion-control:hover {
   background: #ffffff1c;
   border-color: var(--mint);
+}
+@container (width < 520px) {
+  .orbit-hint span {
+    display: none;
+  }
+}
+@container (width < 405px) {
+  .watch small {
+    display: none;
+  }
 }
 .origin {
   font-size: 12px;
@@ -201,7 +212,11 @@ body:has(.river) .mast :focus-visible {
 }
 .watch {
   position: absolute;
-  bottom: var(--bar-bottom);
+  top: var(--controls-y);
+  left: 50%;
+  translate: -50% -50%;
+  white-space: nowrap;
+  width: max-content;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -330,6 +345,7 @@ body:has(dialog[open]) {
   backdrop-filter: blur(12px);
 }
 .player {
+  user-select: text;
   background:
     radial-gradient(ellipse 70% 95% at 29% 55%, #094762, transparent), #06192b;
   border: 1px solid #d3e9ff2e;
@@ -1077,14 +1093,8 @@ a.screen:hover img {
     min-height: clamp(495px, 73vh, 580px);
     padding: 52px 0;
   }
-  .orbit-hint span {
-    display: none;
-  }
   .orb {
-    max-width: min(52vw, 82vh);
-  }
-  .watch {
-    bottom: 24px;
+    max-width: clamp(420px, 82vh, 52vw);
   }
 
   .intro h1 {
@@ -1111,9 +1121,7 @@ a.screen:hover img {
   .lead {
     max-width: 26em;
   }
-  .watch {
-    bottom: 28px;
-  }
+
   .origin {
     font-size: 10px;
     gap: 9px;
@@ -1134,14 +1142,12 @@ a.screen:hover img {
     right: -5%;
   }
   .motion-control {
-    right: 10%;
+    right: 8%;
   }
   .orbit-hint {
     left: 9%;
   }
-  .orbit-hint span {
-    display: none;
-  }
+
   @media (min-width: 741px) and (max-width: 900px) {
     .whatsapp-prefix {
       display: none;
@@ -1293,20 +1299,19 @@ a.screen:hover img {
     position: relative;
     inset: auto;
     width: min(114%, 490px);
-    margin-top: 5px;
-    padding: 0 0 15px;
+    margin-top: 8px;
+    padding-bottom: clamp(15px, 60px - 10vw, 32px);
   }
   .orb {
-    width: 100%;
+    top: 0;
+    --controls-y: calc(88% + 39px);
   }
   .motion-control {
     right: 8%;
-    top: 100%;
     width: 38px;
     height: 38px;
   }
   .orbit-hint {
-    top: 100%;
     left: 11%;
   }
   .intro .lead {
@@ -1347,7 +1352,6 @@ a.screen:hover img {
     gap: 10px;
   }
   .watch {
-    bottom: 0;
     gap: 9px;
     font-size: 13px;
     padding: 6px 14px 6px 7px;

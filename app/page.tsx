@@ -5,7 +5,6 @@ import { ArrowRight, ArrowUpRight, Globe2, Plus } from "lucide-react";
 import { WebsiteSchema } from "@/components/seo/website-schema";
 import { WhatsApp } from "@/components/ui/whatsapp";
 import { Orbit } from "@/components/home/orbit";
-import { Reel } from "@/components/home/reel";
 import { Workshop } from "@/components/home/workshop";
 import { Contact, ServicesList, Stories } from "@/components/home/sections";
 import { getProject } from "@/lib/projects";
@@ -93,7 +92,6 @@ export default function Home() {
           </div>
           <div className="orb-stage">
             <Orbit />
-            <Reel />
           </div>
         </div>
       </section>
