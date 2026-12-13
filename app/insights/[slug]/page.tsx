@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { articles } from "@/lib/insights";
 import { Stories } from "@/components/home/sections";
-import { site } from "@/lib/site";
+import { site, consultationUrl } from "@/lib/site";
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = articles.find((x) => x.slug === slug);
   if (!a) return {};
   return {
-    title: a.title,
+    title: a.seoTitle ? { absolute: a.seoTitle } : a.title,
     description: a.description,
     alternates: { canonical: "/insights/" + slug },
     openGraph: {
@@ -24,7 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: "/insights/" + slug,
       publishedTime: a.date,
       authors: [site.name],
+      ...(a.cover && { images: [{ ...a.cover, width: 1200, height: 630 }] }),
     },
+    ...(a.cover && {
+      twitter: {
+        card: "summary_large_image" as const,
+        title: a.title,
+        description: a.description,
+        images: [a.cover],
+      },
+    }),
   };
 }
 export default async function Article({ params }: Props) {
@@ -32,9 +42,11 @@ export default async function Article({ params }: Props) {
   const a = articles.find((x) => x.slug === slug);
   if (!a) notFound();
   const related = articles.filter((x) => x.slug !== slug).slice(0, 3);
+  const news = a.category === "Company news";
   const schema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": news ? "NewsArticle" : "Article",
+    ...(a.cover && { image: site.url + a.cover.url }),
     headline: a.title,
     description: a.description,
     datePublished: a.date,
@@ -73,25 +85,42 @@ export default async function Article({ params }: Props) {
               </time>
             </p>
             <p className="insight-intro">{a.intro}</p>
+            {a.cover && (
+              <Image
+                src={a.cover.url}
+                alt={a.cover.alt}
+                width={1200}
+                height={630}
+                sizes="(max-width: 850px) 92vw, 790px"
+                style={{ width: "100%", height: "auto", marginTop: 32, borderRadius: 16 }}
+              />
+            )}
             {a.sections.map((s) => (
               <section key={s.heading}>
                 <h2>{s.heading}</h2>
                 <p>{s.body}</p>
+                {s.link && (
+                  <p>
+                    <a href={s.link.href} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>
+                      {s.link.label}
+                    </a>
+                  </p>
+                )}
               </section>
             ))}
             <p className="insight-meta">
-              Company-authored guidance prepared with AI assistance. Product
-              features, pricing and availability should be confirmed before
-              purchase.
+              {news
+                ? "Company news prepared with AI assistance."
+                : "Company-authored guidance prepared with AI assistance. Product features, pricing and availability should be confirmed before purchase."}
             </p>
             <div className="insight-cta">
-              <h2>Discuss your next step.</h2>
-              <Link href={a.href} className="btn ink">
-                {a.cta}
+              <h2>{news ? "Talk to our team." : "Discuss your next step."}</h2>
+              <Link href={news ? consultationUrl : a.href} className="btn ink">
+                {news ? "Free AI consultation" : a.cta}
                 <ArrowRight size={16} />
               </Link>
-              <Link href="/#quotation" className="btn line">
-                Request a quotation
+              <Link href={news ? a.href : "/#quotation"} className="btn line">
+                {news ? a.cta : "Request a quotation"}
               </Link>
             </div>
           </article>

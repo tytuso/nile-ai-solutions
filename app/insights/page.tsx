@@ -3,26 +3,27 @@ import type { Metadata } from "next";
 import { articles } from "@/lib/insights";
 import { SearchGuides } from "@/components/home/search-guides";
 export const metadata: Metadata = {
-  title: "AI Insights | Practical Technology Guides for Uganda",
+  title: "AI News & Technology Guides for Uganda",
   description:
-    "Practical guides on selecting AI companies, websites, automation, retail software, procurement and AI education in Uganda.",
+    "News from Nile AI Solutions and practical guides to AI integration, websites, automation, retail software and AI education in Uganda.",
   alternates: { canonical: "/insights" },
   openGraph: {
     title: "Nile AI Insights",
     url: "/insights",
-    description: "Practical technology guides for Ugandan organisations.",
+    description: "Company news and practical technology guides for Ugandan organisations.",
   },
 };
 export default function Insights() {
+  const latest = [...articles].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <main id="main-content" className="wrap section">
       <div className="page-intro">
         <p className="label">Nile AI Insights</p>
-        <h1>Technology guides.</h1>
-        <p>Compare costs, assess software and plan your next project.</p>
+        <h1>News and guides.</h1>
+        <p>Follow our work in Uganda and find practical advice for your next project.</p>
       </div>
       <SearchGuides
-        items={articles.map(({ title, slug, description, category }) => ({
+        items={latest.map(({ title, slug, description, category }) => ({
           title,
           slug,
           description,
