@@ -18,6 +18,68 @@ type Insight = {
 
 export const articles: Insight[] = [
   {
+    slug: "nile-ai-solutions-molg-gold-digital-impact-awards-africa-2026",
+    title: "Nile AI Solutions wins Gold with MoLG and champions practical AI in Uganda",
+    seoTitle: "Nile AI Solutions and MoLG win Gold for AI in Uganda",
+    category: "Company news",
+    date: "2026-12-13",
+    description: "Nile AI Solutions and Uganda’s Ministry of Local Government received Gold for AI innovation. See how citizens can find district news and ask about public services.",
+    cover: {
+      url: "/insights/diaa-gold-2026.jpg",
+      alt: "Digital Impact Awards Africa 2026 Gold for AI innovation, shared by Nile AI Solutions and Uganda’s Ministry of Local Government",
+    },
+    intro: "We’re thrilled to share that Nile AI Solutions and Uganda’s Ministry of Local Government (MoLG) have received Gold in Artificial Intelligence & Emerging Technology Innovation at the 2026 Digital Impact Awards Africa.",
+    sections: [
+      {
+        heading: "What makes this Gold special",
+        body: "On 13 November at Kampala Serena Hotel, a question that shaped our work with the Ministry gained a wider audience. How do you help someone find a government report when all they know is the name of their district? Here are three ways we approached that challenge.",
+        link: {
+          href: "https://www.money.hipipo.com/2026/12/02/who-won-at-the-2026-digital-impact-awards-africa-the-full-record-of-nominees-and-honourees/",
+          label: "See the official Digital Impact Awards Africa results",
+        },
+      },
+      {
+        heading: "“What’s happening in my district?”",
+        body: "If you live in Bugiri and want to know what the Ministry has published about your district, “Bugiri” should be enough. Why should you have to remember the title of a report or know which department wrote it? With District Explorer, you can select Bugiri on a map, narrow the results by topic or date, and open the original Ministry updates.",
+        link: { href: "https://molg.go.ug/explorer/", label: "Find your district on the Ministry’s map" },
+      },
+      {
+        heading: "An AI assistant for Uganda’s public services",
+        body: "Other questions start with a conversation. For instance, “What does the Parish Development Model mean for my family?” NileFlow Go, the AI assistant we developed with MoLG, lets you start with that question in your own words. It helps you find your way through government information about Ministry programmes.",
+        link: {
+          href: "https://molg.go.ug/talk-to-us/",
+          label: "Ask NileFlow Go about a government programme",
+        },
+      },
+      {
+        heading: "A quicker way to read Ministry news",
+        body: "For a newly elected councillor catching up on induction training, the first questions might be who the training covers and what to expect. Our AI Summarizer pulls those details into a short brief. Readers can then open the full story to check the wording, see the context or share the official account with colleagues.",
+        link: { href: "https://molg.go.ug/news-in-brief/", label: "Browse the Ministry’s News in Brief" },
+      },
+      {
+        heading: "Teaching AI literacy through Nile AI Academy",
+        body: "Imagine a teacher asking an AI assistant to turn a Ministry report into a classroom exercise. The assistant produces a convincing question about a district but attributes a national figure to that district. Can the class find the mistake? We would start by opening the original report, locating the table and checking the geography and date together. That is the kind of exercise we are designing for Nile AI Academy.",
+        link: { href: "https://schools.nileai.solutions/programmes", label: "Explore Nile AI Academy programmes for schools" },
+      },
+      {
+        heading: "Practical AI training for individuals and teams",
+        body: "Our aim is to make AI education in Uganda accessible to people who may never write software. An individual can bring a task such as comparing two public reports. A teacher can bring a lesson plan. A business team can bring a recurring customer question. In each case, we want learners to know what information is safe to share, how to check an answer and when to ask a person for help.",
+      },
+      {
+        heading: "A thank you to our partners at MoLG",
+        link: { href: "https://molg.go.ug/molg-wins-gold-digital-impact-awards-africa-2026/", label: "Read the Ministry’s Gold award announcement" },
+        body: "To the team at MoLG, thank you for trusting a Ugandan AI company with this work. We’re proud to share this Gold with you. We also thank HiPipo for recognising the partnership and congratulate our fellow honourees.",
+      },
+      {
+        heading: "Partner with Nile AI Solutions",
+        body: "We welcome partnerships with schools, training providers, public institutions, businesses and development organisations in Uganda and beyond. A school might host a teacher workshop. A public agency might start with the ten questions its staff answer most often. A technology partner might help us adapt a service for a new audience. Tell us who you serve, what they struggle to do and what a successful pilot would look like.",
+        link: { href: "mailto:hello@nileai.solutions", label: "Discuss a partnership with our team" },
+      },
+    ],
+    href: "/services/ai-software-systems",
+    cta: "Explore AI integration",
+  },
+  {
     "slug": "choosing-ai-company-uganda",
     "title": "How to choose the best AI company in Uganda for your business",
     "category": "Buying guide",
@@ -296,56 +358,5 @@ export const articles: Insight[] = [
     "href": "/projects/zabuni-ai",
     "cta": "Explore Zabuni AI",
     "date": "2026-12-11"
-  },
-  {
-    slug: "nile-ai-solutions-molg-gold-digital-impact-awards-africa-2026",
-    title: "Nile AI Solutions and MoLG win Gold at the 2026 Digital Impact Awards Africa",
-    seoTitle: "Nile AI Solutions & MoLG win Gold at Digital Impact Awards Africa 2026",
-    category: "Company news",
-    date: "2026-12-13",
-    description: "Nile AI Solutions and Uganda’s Ministry of Local Government received Gold for AI innovation. See how citizens can find district news and ask about public services.",
-    cover: {
-      url: "/insights/diaa-gold-2026.jpg",
-      alt: "Digital Impact Awards Africa 2026 Gold for AI innovation, shared by Nile AI Solutions and Uganda’s Ministry of Local Government",
-    },
-    intro: "We’re thrilled to share that Nile AI Solutions and Uganda’s Ministry of Local Government (MoLG) have received Gold in Artificial Intelligence & Emerging Technology Innovation at the 2026 Digital Impact Awards Africa.",
-    sections: [
-      {
-        heading: "What makes this Gold special",
-        body: "Of the eight projects shortlisted in our category, only two received an award. We’re proud to see Nile AI Solutions recognised among Uganda’s leading AI companies. The part we’re most excited to share is something you can try on your phone right now.",
-        link: {
-          href: "https://www.digital-impact-awards.com/2026/11/centenary-group-mtn-uganda-ceo-sylvia-mulinge-and-jumo-win-top-honours-at-the-2026-digital-impact-awards-africa/",
-          label: "See the official Digital Impact Awards Africa results",
-        },
-      },
-      {
-        heading: "“What’s happening in my district?”",
-        body: "If you live in Bugiri and want to know what the Ministry has published about your district, “Bugiri” should be enough. Why should you have to remember the title of a report or know which department wrote it? With District Explorer, you can select Bugiri on a map, narrow the results by topic or date, and open the original Ministry updates.",
-        link: { href: "https://molg.go.ug/explorer/", label: "Find your district on the Ministry’s map" },
-      },
-      {
-        heading: "An AI assistant for Uganda’s public services",
-        body: "Other questions start with a conversation. For instance, “What does the Parish Development Model mean for my family?” NileFlow Go, the AI assistant we developed with MoLG, lets you start with that question in your own words. It helps you find your way through the Ministry’s programmes and public information.",
-        link: {
-          href: "https://molg.go.ug/ugandas-ministry-of-local-government-and-nile-ai-solutions-earn-2026-digital-impact-awards-africa-nomination/",
-          label: "Read the Ministry’s account of our partnership",
-        },
-      },
-      {
-        heading: "A quicker way to read Ministry news",
-        body: "For a newly elected councillor catching up on induction training, the first questions might be who the training covers and what to expect. Our AI Summarizer pulls those details into a short brief. Readers can then open the full story to check the wording, see the context or share the official account with colleagues.",
-        link: { href: "https://molg.go.ug/news-in-brief/", label: "Browse the Ministry’s News in Brief" },
-      },
-      {
-        heading: "A thank you to our partners at MoLG",
-        body: "To the team at MoLG, thank you for trusting a Ugandan AI company with this work. We’re proud to share this Gold with you. We also thank HiPipo for recognising the partnership and congratulate our fellow honourees.",
-      },
-      {
-        heading: "Let’s start with one question",
-        body: "Our ambition is to be the best AI company in Uganda for organisations that want to make their services easier to use. What question does your team hear every day? Bring it to a free 20-minute consultation and we’ll explore how an AI assistant could answer it using information you approve.",
-      },
-    ],
-    href: "/services/ai-software-systems",
-    cta: "Explore AI integration",
   },
 ];
