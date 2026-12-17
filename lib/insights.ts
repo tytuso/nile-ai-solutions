@@ -35,7 +35,7 @@ export const articles: Insight[] = [
         body: "On 13 November at Kampala Serena Hotel, a question that shaped our work with the Ministry gained a wider audience. How do you help someone find a government report when all they know is the name of their district? Here are three ways we approached that challenge.",
         link: {
           href: "https://www.money.hipipo.com/2026/12/02/who-won-at-the-2026-digital-impact-awards-africa-the-full-record-of-nominees-and-honourees/",
-          label: "See the official Digital Impact Awards Africa results",
+          label: "See HiPipo’s full list of nominees and winners",
         },
       },
       {
@@ -68,7 +68,12 @@ export const articles: Insight[] = [
       {
         heading: "A thank you to our partners at MoLG",
         link: { href: "https://molg.go.ug/molg-wins-gold-digital-impact-awards-africa-2026/", label: "Read the Ministry’s Gold award announcement" },
-        body: "To the team at MoLG, thank you for trusting a Ugandan AI company with this work. We’re proud to share this Gold with you. We also thank HiPipo for recognising the partnership and congratulate our fellow honourees.",
+        body: "To the team at MoLG, thank you for trusting a Ugandan AI company with this work. We’re proud to share this Gold with you.",
+      },
+      {
+        heading: "Across the 2026 Digital Impact Awards Africa",
+        body: "We thank HiPipo for recognising the partnership and congratulate our fellow honourees. The organisers’ announcement highlights the work of Centenary Group, MTN Uganda CEO Sylvia Mulinge and JUMO.",
+        link: { href: "https://www.digital-impact-awards.com/2026/11/centenary-group-mtn-uganda-ceo-sylvia-mulinge-and-jumo-win-top-honours-at-the-2026-digital-impact-awards-africa/", label: "Read the official 2026 Digital Impact Awards Africa announcement" },
       },
       {
         heading: "Partner with Nile AI Solutions",
