@@ -108,11 +108,11 @@ export default async function Article({ params }: Props) {
                 )}
               </section>
             ))}
-            <p className="insight-meta">
-              {news
-                ? "Company news prepared with AI assistance."
-                : "Company-authored guidance prepared with AI assistance. Product features, pricing and availability should be confirmed before purchase."}
-            </p>
+            {!news && (
+              <p className="insight-meta">
+                Product features, pricing and availability should be confirmed before purchase.
+              </p>
+            )}
             <div className="insight-cta">
               <h2>{news ? "Talk to our team." : "Discuss your next step."}</h2>
               <Link href={news ? consultationUrl : a.href} className="btn ink">
