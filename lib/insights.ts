@@ -25,7 +25,7 @@ export const articles: Insight[] = [
     date: "2026-12-13",
     description: "Nile AI Solutions and Uganda’s Ministry of Local Government received Gold for AI innovation. See how citizens can find district news and ask about public services.",
     cover: {
-      url: "/insights/diaa-gold-2026.jpg",
+      url: "/insights/molg-gold-2026.webp",
       alt: "Digital Impact Awards Africa 2026 Gold for AI innovation, shared by Nile AI Solutions and Uganda’s Ministry of Local Government",
     },
     intro: "We’re thrilled to share that Nile AI Solutions and Uganda’s Ministry of Local Government (MoLG) have received Gold in Artificial Intelligence & Emerging Technology Innovation at the 2026 Digital Impact Awards Africa.",

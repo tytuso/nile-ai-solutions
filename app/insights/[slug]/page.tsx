@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: "/insights/" + slug,
       publishedTime: a.date,
       authors: [site.name],
-      ...(a.cover && { images: [{ ...a.cover, width: 1200, height: 630 }] }),
+      ...(a.cover && { images: [{ ...a.cover, width: 1266, height: 1242 }] }),
     },
     ...(a.cover && {
       twitter: {
@@ -89,8 +89,8 @@ export default async function Article({ params }: Props) {
               <Image
                 src={a.cover.url}
                 alt={a.cover.alt}
-                width={1200}
-                height={630}
+                width={1266}
+                height={1242}
                 sizes="(max-width: 850px) 92vw, 790px"
                 style={{ width: "100%", height: "auto", marginTop: 32, borderRadius: 16 }}
               />
